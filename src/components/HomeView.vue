@@ -1,0 +1,77 @@
+<script setup lang="ts">
+import { computed } from 'vue'
+import { WORDS } from '../data/words'
+import { useStudyStore } from '../composables/useStudyStore'
+
+const emit = defineEmits<{ start: [extra: boolean] }>()
+const store = useStudyStore()
+
+const todayLabel = new Date().toLocaleDateString('zh-CN', {
+  month: 'long', day: 'numeric', weekday: 'long'
+})
+
+const fresh = computed(() =>
+  Math.min(store.newWordsLeft.value.length, Math.max(0, store.state.settings.daily - store.dueWords.value.length))
+)
+const plan = computed(() => store.dueWords.value.length + fresh.value)
+const done = computed(() => Math.min(store.totalToday.value, plan.value || 1))
+const pct = computed(() => plan.value ? Math.min(100, Math.round(done.value / plan.value * 100)) : 100)
+const ringOffset = computed(() => 220 * (1 - pct.value / 100))
+const startLabel = computed(() => {
+  if (plan.value > 0) return '开始学习 →'
+  if (store.totalToday.value > 0 && store.newWordsLeft.value.length > 0) return '已完成 · 再来一组 →'
+  return '词库已全部学完 🎉'
+})
+</script>
+
+<template>
+  <section class="page">
+    <div class="top">
+      <div class="brand"><span class="logo">斩</span>斩词</div>
+      <span class="pill">中考核心 · {{ WORDS.length }} 词</span>
+    </div>
+    <div class="page-title">今天也要加油鸭</div>
+    <p class="page-sub">{{ todayLabel }}</p>
+
+    <div class="hero">
+      <div class="hero-top">
+        <div>
+          <div class="hero-kicker">今日学习任务</div>
+          <h2>{{ done }} / {{ plan }} 词</h2>
+          <div class="desc">新词 {{ fresh }} · 复习 {{ store.dueWords.value.length }}<span v-if="plan === 0"> · 今日任务已清空</span></div>
+        </div>
+        <div class="ring-wrap">
+          <svg width="84" height="84" viewBox="0 0 84 84">
+            <circle cx="42" cy="42" r="35" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="7" />
+            <circle cx="42" cy="42" r="35" fill="none" stroke="#fff" stroke-width="7"
+              stroke-linecap="round" stroke-dasharray="220" :stroke-dashoffset="ringOffset" />
+          </svg>
+          <div class="ring-txt"><b>{{ pct }}%</b><span>完成</span></div>
+        </div>
+      </div>
+      <div class="hero-bar"><i :style="{ width: pct + '%' }"></i></div>
+      <button class="btn btn-white" @click="emit('start', plan === 0 && store.totalToday.value > 0)">
+        {{ startLabel }}
+      </button>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>{{ store.streakDays.value }}</b><span>连续打卡(天)</span></div>
+      <div class="stat orange"><b>{{ store.learnedCount.value }}</b><span>累计已学</span></div>
+      <div class="stat blue"><b>{{ store.dueWords.value.length }}</b><span>待复习</span></div>
+    </div>
+
+    <div class="section-title">学习节奏 <small>科学间隔，记得更牢</small></div>
+    <div class="card rhythm">
+      <div>🔁 <b>优先复习</b>：到期的旧词先出现，答错次日重现</div>
+      <div>🖼️ <b>图文联想</b>：同类场景四选一，建立画面记忆</div>
+      <div>🔊 <b>听读结合</b>：点击发音，跟着读一遍效果更好</div>
+    </div>
+    <div class="foot-note">原型数据保存在本机浏览器 · 可在「词书」页导出备份</div>
+  </section>
+</template>
+
+<style scoped>
+.rhythm { font-size: 13px; line-height: 1.9; color: var(--muted) }
+.rhythm b { color: var(--ink) }
+</style>

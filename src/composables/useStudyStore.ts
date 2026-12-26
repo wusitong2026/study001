@@ -1,0 +1,156 @@
+import { computed, reactive, watch } from 'vue'
+import { WORDS } from '../data/words'
+import type { Checkin, QueueItem, StudyState, Word, WordRecord } from '../types/word'
+import { createRecord, dayOffset, gradeRecord, todayStr } from '../utils/schedule'
+
+const STORAGE_KEY = 'wordcard_junior_v1'
+
+function loadState(): StudyState {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY)
+    if (raw) {
+      const parsed = JSON.parse(raw) as Partial<StudyState>
+      return {
+        settings: { daily: 10, unit: 0, ...parsed.settings },
+        records: parsed.records ?? {},
+        checkins: parsed.checkins ?? {}
+      }
+    }
+  } catch {
+    // 忽略损坏的本地缓存，回退到初始状态
+  }
+  return { settings: { daily: 10, unit: 0 }, records: {}, checkins: {} }
+}
+
+export function useStudyStore() {
+  const state = reactive<StudyState>(loadState())
+
+  watch(state, (value) => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(value))
+  }, { deep: true })
+
+  const poolWords = computed<Word[]>(() =>
+    state.settings.unit ? WORDS.filter((w) => w.u === state.settings.unit) : WORDS
+  )
+
+  const dueWords = computed<Word[]>(() => {
+    const today = todayStr()
+    return WORDS.filter((w) => {
+      const rec = state.records[w.w]
+      return rec?.learned && rec.due <= today
+    })
+  })
+
+  const newWordsLeft = computed<Word[]>(() =>
+    poolWords.value.filter((w) => !state.records[w.w]?.learned)
+  )
+
+  const todayCheckin = computed<Checkin>(() =>
+    state.checkins[todayStr()] ?? { n: 0, r: 0, right: 0, total: 0 }
+  )
+
+  const totalToday = computed(() => todayCheckin.value.n + todayCheckin.value.r)
+
+  const learnedCount = computed(() =>
+    Object.values(state.records).filter((r) => r.learned).length
+  )
+
+  const masteredCount = computed(() =>
+    Object.values(state.records).filter((r) => r.learned && r.stage >= 4).length
+  )
+
+  const accuracy = computed(() => {
+    const recs = Object.values(state.records)
+    const right = recs.reduce((sum, r) => sum + r.right, 0)
+    const wrong = recs.reduce((sum, r) => sum + r.wrong, 0)
+    return right + wrong ? Math.round((right / (right + wrong)) * 100) : 0
+  })
+
+  const streakDays = computed(() => {
+    let days = 0
+    for (let i = 0; i < 400; i++) {
+      const c = state.checkins[dayOffset(-i)]
+      if (c && c.n + c.r > 0) days++
+      else if (i > 0) break
+    }
+    return days
+  })
+
+  const wrongWords = computed<Word[]>(() =>
+    WORDS.filter((w) => {
+      const r = state.records[w.w]
+      return r && r.wrong > 0 && r.stage < 4
+    })
+  )
+
+  const recentDays = computed(() => {
+    const result: { label: string; val: number }[] = []
+    for (let i = 6; i >= 0; i--) {
+      const day = dayOffset(-i)
+      const c = state.checkins[day] ?? { n: 0, r: 0 }
+      result.push({ label: day.slice(5).replace('-', '/'), val: c.n + c.r })
+    }
+    return result
+  })
+
+  function buildQueue(extra = false): QueueItem[] {
+    if (extra) {
+      return newWordsLeft.value.slice(0, 5).map((word) => ({ word, isNew: true }))
+    }
+    const due = dueWords.value
+    const freshCount = Math.max(0, state.settings.daily - due.length)
+    const fresh = newWordsLeft.value.slice(0, freshCount)
+    return [
+      ...due.map((word) => ({ word, isNew: false })),
+      ...fresh.map((word) => ({ word, isNew: true }))
+    ]
+  }
+
+  function grade(word: Word, known: boolean): void {
+    const prev: WordRecord = state.records[word.w] ?? createRecord()
+    const wasLearned = prev.learned
+    state.records[word.w] = gradeRecord(prev, known)
+
+    const c = state.checkins[todayStr()] ?? { n: 0, r: 0, right: 0, total: 0 }
+    if (!wasLearned) c.n++
+    else c.r++
+    c.total++
+    if (known) c.right++
+    state.checkins[todayStr()] = c
+  }
+
+  function exportData(): void {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' })
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = `斩词备份_${todayStr()}.json`
+    a.click()
+    URL.revokeObjectURL(url)
+  }
+
+  function reset(): void {
+    state.settings = { daily: 10, unit: 0 }
+    state.records = {}
+    state.checkins = {}
+  }
+
+  return {
+    state,
+    poolWords,
+    dueWords,
+    newWordsLeft,
+    todayCheckin,
+    totalToday,
+    learnedCount,
+    masteredCount,
+    accuracy,
+    streakDays,
+    wrongWords,
+    recentDays,
+    buildQueue,
+    grade,
+    exportData,
+    reset
+  }
+}
