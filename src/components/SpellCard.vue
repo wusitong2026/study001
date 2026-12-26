@@ -9,7 +9,7 @@ const emit = defineEmits<{ done: [correct: boolean] }>()
 const { speak } = useSpeech()
 const inputRef = ref<HTMLInputElement>()
 const typed = ref('')
-const revealed = ref(1)
+const revealed = ref(0)
 const submitted = ref(false)
 const correct = ref(false)
 
@@ -53,15 +53,14 @@ onMounted(() => {
     </div>
 
     <div class="spell-prompt">
-      <span class="spell-emoji">{{ word.e }}</span>
       <div class="spell-meaning">
         <b>{{ word.m }}</b>
-        <span>{{ word.pos }} · {{ word.p }}</span>
+        <span>{{ word.pos }}</span>
       </div>
       <button class="speak" @click="speak(word.w)">🔊 听发音</button>
     </div>
 
-    <div class="spell-mask">提示：{{ mask }}</div>
+    <div class="spell-mask">字母提示：{{ mask }}</div>
 
     <template v-if="!submitted">
       <input
@@ -100,7 +99,6 @@ onMounted(() => {
 .spell-tag { font-size: 12px; font-weight: 800; color: var(--brand-dark); background: var(--brand-soft); padding: 5px 11px; border-radius: 99px }
 .spell-meta { font-size: 12px; color: var(--muted) }
 .spell-prompt { display: flex; align-items: center; gap: 12px; background: #f7faf9; border-radius: 16px; padding: 13px }
-.spell-emoji { font-size: 36px; flex: none }
 .spell-meaning { flex: 1; min-width: 0 }
 .spell-meaning b { display: block; font-size: 19px }
 .spell-meaning span { font-size: 12px; color: var(--muted) }

@@ -111,7 +111,11 @@ onMounted(() => {
     <div class="mode-line">{{ modeLabel }}</div>
 
     <template v-if="current">
-      <div v-if="mode !== 'spell'" class="word-card" :class="{ compact: mode === 'mixed' && phase !== 'choose' }">
+      <div v-if="mode === 'mixed' && phase !== 'choose'" class="choice-feedback">
+        🖼️ 选图结果：{{ choiceCorrect ? '选对了 ✓' : '选错了 ✗' }}
+      </div>
+
+      <div v-if="mode !== 'spell' && !(mode === 'mixed' && phase !== 'choose')" class="word-card">
         <h2 class="word">{{ current.word.w }}</h2>
         <div class="phonetic">{{ current.word.p }} <span class="phonetic-pos">· {{ current.word.pos }}</span></div>
         <button class="speak" @click="speak(current.word.w)">🔊 听发音</button>
@@ -127,10 +131,6 @@ onMounted(() => {
           >
             <span class="idx">{{ i + 1 }}</span>{{ opt.e }}
           </button>
-        </div>
-        <div v-if="mode === 'mixed' && phase !== 'choose'" class="compact-result">
-          <span class="compact-em">{{ current.word.e }}</span>
-          <span :class="choiceCorrect ? 'ok' : 'bad'">{{ choiceCorrect ? '选对了 ✓' : '选错了 ✗' }}</span>
         </div>
       </div>
 
@@ -175,12 +175,6 @@ onMounted(() => {
 <style scoped>
 .phonetic-pos { opacity: .6 }
 .mode-line { font-size: 12px; color: var(--brand-dark); font-weight: 700; margin: -6px 0 12px 46px }
-.word-card.compact { padding: 14px 18px; text-align: left; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap }
-.word-card.compact .word { font-size: 23px }
-.word-card.compact .phonetic { margin: 0; font-size: 13px }
-.word-card.compact .speak, .word-card.compact .hint, .word-card.compact .options { display: none }
-.compact-result { width: 100%; display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: 13px; font-weight: 700 }
-.compact-em { font-size: 22px }
-.compact-result .ok { color: var(--green) }
-.compact-result .bad { color: var(--red) }
+.choice-feedback { font-size: 12px; font-weight: 700; color: var(--brand-dark);
+  background: var(--brand-soft); border-radius: 99px; padding: 7px 13px; margin: -4px 0 10px; display: inline-block }
 </style>
