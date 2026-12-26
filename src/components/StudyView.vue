@@ -118,16 +118,11 @@ onMounted(() => {
       </div>
 
       <div v-if="mode === 'choice' || (mode === 'mixed' && phase === 'choose')" class="word-card">
-        <template v-if="mode === 'choice'">
-          <h2 class="word">{{ current.word.w }}</h2>
-          <div class="phonetic">{{ current.word.p }} <span class="phonetic-pos">· {{ current.word.pos }}</span></div>
-        </template>
-        <template v-else>
-          <h2 class="word meaning-word">{{ current.word.m }}</h2>
-          <div class="phonetic">{{ current.word.pos }}</div>
-        </template>
+        <h2 class="word">{{ current.word.w }}</h2>
+        <div class="phonetic">{{ current.word.p }} <span class="phonetic-pos">· {{ current.word.pos }}</span></div>
+        <div class="word-meaning">{{ current.word.m }}</div>
         <button class="speak" @click="speak(current.word.w)">🔊 听发音</button>
-        <div class="hint">{{ mode === 'choice' ? '选出与这个单词对应的图片' : '选出与这个释义对应的图片' }}</div>
+        <div class="hint">选出与这个单词对应的图片</div>
         <div class="options">
           <button
             v-for="(opt, i) in options"
@@ -182,7 +177,8 @@ onMounted(() => {
 
 <style scoped>
 .phonetic-pos { opacity: .6 }
-.meaning-word { font-size: 30px }
+.word-card .phonetic { margin-bottom: 4px }
+.word-meaning { font-size: 16px; font-weight: 700; color: var(--brand-dark); margin: 0 0 12px }
 .mode-line { font-size: 12px; color: var(--brand-dark); font-weight: 700; margin: -6px 0 12px 46px }
 .choice-feedback { font-size: 12px; font-weight: 700; color: var(--brand-dark);
   background: var(--brand-soft); border-radius: 99px; padding: 7px 13px; margin: -4px 0 10px; display: inline-block }
