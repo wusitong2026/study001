@@ -1,19 +1,20 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { SOURCE_LABELS, UNITS, WORDS } from '../data/words'
+import { SOURCE_LABELS, STAGE_LABELS, UNITS_BY_STAGE, WORDS } from '../data/words'
 import { useStudyStore } from '../composables/useStudyStore'
 import { useSpeech } from '../composables/useSpeech'
 import { todayStr } from '../utils/schedule'
-import type { WordSource } from '../types/word'
+import type { Stage, WordSource } from '../types/word'
 
 const store = useStudyStore()
 const { speak, notify } = useSpeech()
 
 const dailyOptions = [5, 10, 15, 20, 30]
+const stages: Stage[] = ['primary', 'junior', 'senior']
 const sources: WordSource[] = ['textbook', 'extra']
 const unitOptions = computed(() => [
   { id: 0, name: '全部' },
-  ...UNITS.filter((u) => (store.state.settings.source === 'textbook' ? u.id <= 5 : u.id >= 6))
+  ...UNITS_BY_STAGE(store.state.settings.stage, store.state.settings.source)
     .map((u) => ({ id: u.id, name: u.name }))
 ])
 const today = todayStr()
@@ -21,6 +22,11 @@ const today = todayStr()
 function setDaily(n: number) {
   store.state.settings.daily = n
   notify(`每日新词量已设为 ${n} 词`)
+}
+
+function setStage(s: Stage) {
+  store.state.settings.stage = s
+  store.state.settings.unit = 0
 }
 
 function setSource(s: WordSource) {
@@ -52,12 +58,19 @@ function handleReset() {
   <section class="page">
     <div class="top">
       <div class="brand"><span class="logo">斩</span>词书</div>
-      <span class="pill">初中 · {{ SOURCE_LABELS[store.state.settings.source] }} {{ WORDS.filter(w => w.source === store.state.settings.source).length }} 词</span>
+      <span class="pill">{{ STAGE_LABELS[store.state.settings.stage] }} · {{ SOURCE_LABELS[store.state.settings.source] }} {{ WORDS.filter(w => w.stage === store.state.settings.stage && w.source === store.state.settings.source).length }} 词</span>
     </div>
     <div class="page-title">我的词书</div>
-    <p class="page-sub">课本内打基础，课外拓展冲中考</p>
+    <p class="page-sub">小学到高中全年级，按阶段、课本内/课外与年级自选</p>
 
     <div class="card">
+      <div class="group-title">学习阶段</div>
+      <div class="seg">
+        <button v-for="s in stages" :key="s" :class="{ on: store.state.settings.stage === s }"
+          @click="setStage(s)">
+          {{ STAGE_LABELS[s] }}
+        </button>
+      </div>
       <div class="group-title">词库范围</div>
       <div class="seg">
         <button v-for="s in sources" :key="s" :class="{ on: store.state.settings.source === s }"

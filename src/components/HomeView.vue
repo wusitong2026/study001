@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { SOURCE_LABELS, WORDS } from '../data/words'
-import type { WordSource } from '../types/word'
+import { SOURCE_LABELS, STAGE_LABELS, WORDS } from '../data/words'
+import type { Stage, WordSource } from '../types/word'
 import { useStudyStore } from '../composables/useStudyStore'
 
 const emit = defineEmits<{ start: [extra: boolean] }>()
@@ -30,11 +30,23 @@ const modes: { id: 'choice' | 'spell' | 'mixed'; icon: string; label: string }[]
   { id: 'mixed', icon: '🖼️✍️', label: '认词 + 拼写' }
 ]
 
+const stages: { id: Stage; desc: string }[] = [
+  { id: 'primary', desc: '1-6 年级' },
+  { id: 'junior', desc: '7-9 年级' },
+  { id: 'senior', desc: '10-12 年级' }
+]
 const sources: WordSource[] = ['textbook', 'extra']
-const sourceCount = (s: WordSource) => WORDS.filter((w) => w.source === s).length
+const stageCount = (s: Stage) => WORDS.filter((w) => w.stage === s).length
+const sourceCount = (s: WordSource) =>
+  WORDS.filter((w) => w.stage === store.state.settings.stage && w.source === s).length
 
 function setMode(id: 'choice' | 'spell' | 'mixed') {
   store.state.settings.mode = id
+}
+
+function setStage(s: Stage) {
+  store.state.settings.stage = s
+  store.state.settings.unit = 0
 }
 
 function setSource(s: WordSource) {
@@ -47,7 +59,7 @@ function setSource(s: WordSource) {
   <section class="page">
     <div class="top">
       <div class="brand"><span class="logo">斩</span>斩词</div>
-      <span class="pill">{{ SOURCE_LABELS[store.state.settings.source] }} · {{ store.poolWords.value.length }} 词</span>
+      <span class="pill">{{ STAGE_LABELS[store.state.settings.stage] }} · {{ SOURCE_LABELS[store.state.settings.source] }} · {{ store.poolWords.value.length }} 词</span>
     </div>
     <div class="page-title">今天也要加油鸭</div>
     <p class="page-sub">{{ todayLabel }}</p>
@@ -75,7 +87,14 @@ function setSource(s: WordSource) {
     </div>
 
     <div class="card mode-card">
-      <div class="mode-title">词库范围 <small>初中水平 · 易混词族辨析</small></div>
+      <div class="mode-title">学习阶段 <small>小学到高中全年级覆盖</small></div>
+      <div class="mode-seg">
+        <button v-for="s in stages" :key="s.id" :class="{ on: store.state.settings.stage === s.id }"
+          @click="setStage(s.id)">
+          <b>{{ STAGE_LABELS[s.id] }}</b> <small>{{ s.desc }} · {{ stageCount(s.id) }}词</small>
+        </button>
+      </div>
+      <div class="mode-title" style="margin-top: 14px">词库范围 <small>易混词族辨析</small></div>
       <div class="mode-seg">
         <button v-for="s in sources" :key="s" :class="{ on: store.state.settings.source === s }"
           @click="setSource(s)">
@@ -115,6 +134,7 @@ function setSource(s: WordSource) {
   font-size: 12px; font-weight: 700; padding: 9px 4px; border-radius: 12px; cursor: pointer; font-family: inherit }
 .mode-seg button.on { background: var(--brand); border-color: var(--brand); color: #fff }
 .mode-seg button small { font-size: 10px; font-weight: 600; opacity: .75 }
+.mode-seg button b { display: block; font-size: 13px; margin-bottom: 2px }
 .rhythm { font-size: 13px; line-height: 1.9; color: var(--muted) }
 .rhythm b { color: var(--ink) }
 </style>

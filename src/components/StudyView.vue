@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
-import { WORDS } from '../data/words'
 import { useStudyStore } from '../composables/useStudyStore'
 import { useSpeech } from '../composables/useSpeech'
 import { getDistractors, shuffle } from '../utils/schedule'
@@ -53,7 +52,7 @@ function loadCard() {
   choiceCorrect.value = false
   spellCorrect.value = false
   phase.value = props.mode === 'spell' ? 'spell' : 'choose'
-  options.value = shuffle([item.word, ...getDistractors(item.word, WORDS)])
+  options.value = shuffle([item.word, ...getDistractors(item.word, store.distractorPool.value)])
   if (props.mode !== 'spell') speak(item.word.w)
 }
 

@@ -1,3 +1,4 @@
+export type Stage = 'primary' | 'junior' | 'senior'
 export type WordSource = 'textbook' | 'extra'
 
 export interface Word {
@@ -12,11 +13,15 @@ export interface Word {
   u: number
   tip: string
   source: WordSource
+  stage: Stage
+  grade: number
 }
 
 export interface Unit {
   id: number
   name: string
+  stage: Stage
+  grade: number
 }
 
 export type StudyMode = 'choice' | 'spell' | 'mixed'
@@ -44,6 +49,7 @@ export interface Settings {
   unit: number
   mode: StudyMode
   source: WordSource
+  stage: Stage
 }
 
 export interface StudyState {

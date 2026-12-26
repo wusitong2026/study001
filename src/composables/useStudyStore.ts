@@ -3,8 +3,14 @@ import { WORDS } from '../data/words'
 import type { Checkin, QueueItem, StudyState, Word, WordRecord } from '../types/word'
 import { createRecord, dayOffset, gradeRecord, todayStr } from '../utils/schedule'
 
-const STORAGE_KEY = 'wordcard_junior_v2'
-const DEFAULT_SETTINGS = { daily: 10, unit: 0, mode: 'mixed' as const, source: 'textbook' as const }
+const STORAGE_KEY = 'wordcard_all_v3'
+const DEFAULT_SETTINGS = {
+  daily: 10,
+  unit: 0,
+  mode: 'mixed' as const,
+  source: 'textbook' as const,
+  stage: 'junior' as const
+}
 
 function loadState(): StudyState {
   try {
@@ -33,8 +39,16 @@ watch(state, (value) => {
 export function useStudyStore() {
   const poolWords = computed<Word[]>(() =>
     WORDS.filter(
-      (w) => w.source === state.settings.source && (!state.settings.unit || w.u === state.settings.unit)
+      (w) =>
+        w.stage === state.settings.stage &&
+        w.source === state.settings.source &&
+        (!state.settings.unit || w.u === state.settings.unit)
     )
+  )
+
+  /** 当前学段+范围内所有词（含课本内与课外），用于同词族干扰项 */
+  const distractorPool = computed<Word[]>(() =>
+    WORDS.filter((w) => w.stage === state.settings.stage && w.source === state.settings.source)
   )
 
   const dueWords = computed<Word[]>(() => {
@@ -154,6 +168,7 @@ export function useStudyStore() {
   return {
     state,
     poolWords,
+    distractorPool,
     dueWords,
     newWordsLeft,
     todayCheckin,
