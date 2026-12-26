@@ -27,11 +27,13 @@ const answeredCount = ref(0)
 const spellRightCount = ref(0)
 const spellAnsweredCount = ref(0)
 
-const modeLabel = computed(() => ({
-  choice: '🖼️ 图文认词',
-  spell: '✍️ 拼写专项',
-  mixed: '🖼️✍️ 认词 + 拼写'
-}[props.mode]))
+const stepLabel = computed(() => {
+  if (props.mode === 'choice') return '🖼️ 图文认词 · 单词 + 释义选图'
+  if (props.mode === 'spell') return '✍️ 拼写专项 · 仅看释义'
+  if (phase.value === 'choose') return '🖼️✍️ 认词 + 拼写 · ① 认词（单词 + 释义）'
+  if (phase.value === 'spell') return '🖼️✍️ 认词 + 拼写 · ② 拼写（仅释义）'
+  return '🖼️✍️ 认词 + 拼写 · ③ 核对答案'
+})
 
 const current = computed<QueueItem | undefined>(() => queue.value[idx.value])
 const accuracy = computed(() =>
@@ -104,13 +106,13 @@ onMounted(() => {
 </script>
 
 <template>
-  <section class="page">
+  <section class="page" :data-phase="phase">
     <div class="study-top">
       <button class="icon-btn" @click="emit('quit')">✕</button>
       <div class="progress"><i :style="{ width: progress + '%' }"></i></div>
       <span class="study-count">{{ idx }} / {{ queue.length }}</span>
     </div>
-    <div class="mode-line">{{ modeLabel }}</div>
+    <div class="mode-line">{{ stepLabel }}</div>
 
     <template v-if="current">
       <div v-if="mode === 'mixed' && phase !== 'choose'" class="choice-feedback">
