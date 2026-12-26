@@ -33,7 +33,8 @@ function changeTab(tab: TabName) {
 
 <template>
   <HomeView v-if="active === 'home'" @start="startStudy" />
-  <StudyView v-else-if="active === 'study'" :key="studyKey" :extra="studyExtra" @quit="active = 'home'" />
+  <StudyView v-else-if="active === 'study'" :key="studyKey" :extra="studyExtra"
+    :mode="store.state.settings.mode" @quit="active = 'home'" />
   <BookView v-else-if="active === 'book'" />
   <StatView v-else />
 

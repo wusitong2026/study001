@@ -16,6 +16,8 @@ export interface Unit {
   name: string
 }
 
+export type StudyMode = 'choice' | 'spell' | 'mixed'
+
 export interface WordRecord {
   stage: number
   interval: number
@@ -23,6 +25,8 @@ export interface WordRecord {
   right: number
   wrong: number
   learned: boolean
+  spellRight?: number
+  spellWrong?: number
 }
 
 export interface Checkin {
@@ -35,6 +39,7 @@ export interface Checkin {
 export interface Settings {
   daily: number
   unit: number
+  mode: StudyMode
 }
 
 export interface StudyState {

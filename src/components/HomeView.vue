@@ -22,6 +22,16 @@ const startLabel = computed(() => {
   if (store.totalToday.value > 0 && store.newWordsLeft.value.length > 0) return '已完成 · 再来一组 →'
   return '词库已全部学完 🎉'
 })
+
+const modes: { id: 'choice' | 'spell' | 'mixed'; icon: string; label: string }[] = [
+  { id: 'choice', icon: '🖼️', label: '只认词' },
+  { id: 'spell', icon: '✍️', label: '只拼写' },
+  { id: 'mixed', icon: '🖼️✍️', label: '认词 + 拼写' }
+]
+
+function setMode(id: 'choice' | 'spell' | 'mixed') {
+  store.state.settings.mode = id
+}
 </script>
 
 <template>
@@ -55,6 +65,14 @@ const startLabel = computed(() => {
       </button>
     </div>
 
+    <div class="card mode-card">
+      <div class="mode-title">练习模式 <small>推荐「认词 + 拼写」，会认也会写</small></div>
+      <div class="mode-seg">
+        <button v-for="m in modes" :key="m.id" :class="{ on: store.state.settings.mode === m.id }"
+          @click="setMode(m.id)">{{ m.icon }} {{ m.label }}</button>
+      </div>
+    </div>
+
     <div class="stats">
       <div class="stat"><b>{{ store.streakDays.value }}</b><span>连续打卡(天)</span></div>
       <div class="stat orange"><b>{{ store.learnedCount.value }}</b><span>累计已学</span></div>
@@ -65,6 +83,7 @@ const startLabel = computed(() => {
     <div class="card rhythm">
       <div>🔁 <b>优先复习</b>：到期的旧词先出现，答错次日重现</div>
       <div>🖼️ <b>图文联想</b>：同类场景四选一，建立画面记忆</div>
+      <div>✍️ <b>拼写巩固</b>：看中文、听发音拼出单词，逐字母纠错</div>
       <div>🔊 <b>听读结合</b>：点击发音，跟着读一遍效果更好</div>
     </div>
     <div class="foot-note">原型数据保存在本机浏览器 · 可在「词书」页导出备份</div>
@@ -72,6 +91,13 @@ const startLabel = computed(() => {
 </template>
 
 <style scoped>
+.mode-card { padding: 15px 16px }
+.mode-title { font-size: 13px; font-weight: 800; margin-bottom: 10px }
+.mode-title small { font-size: 11px; font-weight: 500; color: var(--muted); margin-left: 4px }
+.mode-seg { display: flex; gap: 7px }
+.mode-seg button { flex: 1; border: 1px solid var(--line); background: #fff; color: var(--muted);
+  font-size: 12px; font-weight: 700; padding: 9px 4px; border-radius: 12px; cursor: pointer; font-family: inherit }
+.mode-seg button.on { background: var(--brand); border-color: var(--brand); color: #fff }
 .rhythm { font-size: 13px; line-height: 1.9; color: var(--muted) }
 .rhythm b { color: var(--ink) }
 </style>

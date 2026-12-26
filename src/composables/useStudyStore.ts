@@ -11,7 +11,7 @@ function loadState(): StudyState {
     if (raw) {
       const parsed = JSON.parse(raw) as Partial<StudyState>
       return {
-        settings: { daily: 10, unit: 0, ...parsed.settings },
+        settings: { daily: 10, unit: 0, mode: 'mixed', ...parsed.settings },
         records: parsed.records ?? {},
         checkins: parsed.checkins ?? {}
       }
@@ -19,16 +19,17 @@ function loadState(): StudyState {
   } catch {
     // 忽略损坏的本地缓存，回退到初始状态
   }
-  return { settings: { daily: 10, unit: 0 }, records: {}, checkins: {} }
+  return { settings: { daily: 10, unit: 0, mode: 'mixed' }, records: {}, checkins: {} }
 }
 
+// 全局单例：保证首页、学习页、词书页、统计页共享同一份学习状态
+const state = reactive<StudyState>(loadState())
+
+watch(state, (value) => {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(value))
+}, { deep: true })
+
 export function useStudyStore() {
-  const state = reactive<StudyState>(loadState())
-
-  watch(state, (value) => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(value))
-  }, { deep: true })
-
   const poolWords = computed<Word[]>(() =>
     state.settings.unit ? WORDS.filter((w) => w.u === state.settings.unit) : WORDS
   )
@@ -64,6 +65,13 @@ export function useStudyStore() {
     const right = recs.reduce((sum, r) => sum + r.right, 0)
     const wrong = recs.reduce((sum, r) => sum + r.wrong, 0)
     return right + wrong ? Math.round((right / (right + wrong)) * 100) : 0
+  })
+
+  const spellAccuracy = computed(() => {
+    const recs = Object.values(state.records)
+    const right = recs.reduce((sum, r) => sum + (r.spellRight ?? 0), 0)
+    const wrong = recs.reduce((sum, r) => sum + (r.spellWrong ?? 0), 0)
+    return { right, wrong, percent: right + wrong ? Math.round((right / (right + wrong)) * 100) : 0 }
   })
 
   const streakDays = computed(() => {
@@ -106,10 +114,15 @@ export function useStudyStore() {
     ]
   }
 
-  function grade(word: Word, known: boolean): void {
+  function grade(word: Word, known: boolean, spellCorrect?: boolean): void {
     const prev: WordRecord = state.records[word.w] ?? createRecord()
     const wasLearned = prev.learned
-    state.records[word.w] = gradeRecord(prev, known)
+    const next = gradeRecord(prev, known)
+    if (spellCorrect !== undefined) {
+      next.spellRight = (prev.spellRight ?? 0) + (spellCorrect ? 1 : 0)
+      next.spellWrong = (prev.spellWrong ?? 0) + (spellCorrect ? 0 : 1)
+    }
+    state.records[word.w] = next
 
     const c = state.checkins[todayStr()] ?? { n: 0, r: 0, right: 0, total: 0 }
     if (!wasLearned) c.n++
@@ -130,7 +143,7 @@ export function useStudyStore() {
   }
 
   function reset(): void {
-    state.settings = { daily: 10, unit: 0 }
+    state.settings = { daily: 10, unit: 0, mode: 'mixed' }
     state.records = {}
     state.checkins = {}
   }
@@ -145,6 +158,7 @@ export function useStudyStore() {
     learnedCount,
     masteredCount,
     accuracy,
+    spellAccuracy,
     streakDays,
     wrongWords,
     recentDays,

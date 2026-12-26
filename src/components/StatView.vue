@@ -36,6 +36,14 @@ const barHeight = (val: number) => `${Math.max(4, Math.round((val / maxVal.value
       </div>
     </div>
 
+    <div class="card spell-stat">
+      <div class="spell-row">
+        <span>✍️ 拼写正确率</span>
+        <b>{{ store.spellAccuracy.value.percent }}%</b>
+      </div>
+      <div class="spell-sub">累计拼对 {{ store.spellAccuracy.value.right }} 次 · 拼错 {{ store.spellAccuracy.value.wrong }} 次</div>
+    </div>
+
     <div class="section-title">错词本 <small>点单词可听发音</small></div>
     <div class="card">
       <div class="wrong-list">
@@ -52,4 +60,8 @@ const barHeight = (val: number) => `${Math.max(4, Math.round((val / maxVal.value
 <style scoped>
 .chart-title { margin: 0 0 6px }
 .empty { font-size: 13px; color: var(--muted) }
+.spell-stat { margin-top: 12px }
+.spell-row { display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; font-weight: 700 }
+.spell-row b { font-size: 20px; color: var(--brand-dark) }
+.spell-sub { font-size: 12px; color: var(--muted); margin-top: 5px }
 </style>
