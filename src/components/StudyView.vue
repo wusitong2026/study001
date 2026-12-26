@@ -71,13 +71,14 @@ function onSpellDone(correct: boolean) {
   phase.value = 'reveal'
 }
 
-function grade(known: boolean) {
+function confirm() {
   if (!current.value) return
+  // 掌握程度完全由实际答题结果判定，不再依赖主观自评
   const passed = props.mode === 'spell'
-    ? known && spellCorrect.value
+    ? spellCorrect.value
     : props.mode === 'mixed'
-      ? known && choiceCorrect.value && spellCorrect.value
-      : known && choiceCorrect.value
+      ? choiceCorrect.value && spellCorrect.value
+      : choiceCorrect.value
   const spellResult = props.mode === 'choice' ? undefined : spellCorrect.value
   store.grade(current.value.word, passed, spellResult)
   idx.value++
@@ -152,8 +153,7 @@ onMounted(() => {
         </div>
         <div class="tip">💡 助记：{{ current.word.tip }}</div>
         <div class="actions">
-          <button class="btn btn-no" :class="{ focus: !choiceCorrect || (mode !== 'choice' && !spellCorrect) }" @click="grade(false)">不认识</button>
-          <button class="btn btn-yes" @click="grade(true)">认识 ✓</button>
+          <button class="btn btn-primary" @click="confirm">确定 →</button>
         </div>
       </div>
     </template>
