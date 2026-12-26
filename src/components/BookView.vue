@@ -1,19 +1,35 @@
 <script setup lang="ts">
-import { UNITS } from '../data/words'
+import { computed } from 'vue'
+import { SOURCE_LABELS, UNITS, WORDS } from '../data/words'
 import { useStudyStore } from '../composables/useStudyStore'
 import { useSpeech } from '../composables/useSpeech'
 import { todayStr } from '../utils/schedule'
+import type { WordSource } from '../types/word'
 
 const store = useStudyStore()
 const { speak, notify } = useSpeech()
 
 const dailyOptions = [5, 10, 15, 20, 30]
-const unitOptions = [{ id: 0, name: '全部' }, ...UNITS.map((u) => ({ id: u.id, name: u.name.replace('年级', '') }))]
+const sources: WordSource[] = ['textbook', 'extra']
+const unitOptions = computed(() => [
+  { id: 0, name: '全部' },
+  ...UNITS.filter((u) => (store.state.settings.source === 'textbook' ? u.id <= 5 : u.id >= 6))
+    .map((u) => ({ id: u.id, name: u.name }))
+])
 const today = todayStr()
 
 function setDaily(n: number) {
   store.state.settings.daily = n
   notify(`每日新词量已设为 ${n} 词`)
+}
+
+function setSource(s: WordSource) {
+  store.state.settings.source = s
+  store.state.settings.unit = 0
+}
+
+function setUnit(id: number) {
+  store.state.settings.unit = id
 }
 
 function wordState(word: string): { cls: string; label: string } {
@@ -36,12 +52,19 @@ function handleReset() {
   <section class="page">
     <div class="top">
       <div class="brand"><span class="logo">斩</span>词书</div>
-      <span class="pill">初中 · 中考</span>
+      <span class="pill">初中 · {{ SOURCE_LABELS[store.state.settings.source] }} {{ WORDS.filter(w => w.source === store.state.settings.source).length }} 词</span>
     </div>
     <div class="page-title">我的词书</div>
-    <p class="page-sub">按单元挑着背，也能一次刷完</p>
+    <p class="page-sub">课本内打基础，课外拓展冲中考</p>
 
     <div class="card">
+      <div class="group-title">词库范围</div>
+      <div class="seg">
+        <button v-for="s in sources" :key="s" :class="{ on: store.state.settings.source === s }"
+          @click="setSource(s)">
+          {{ s === 'textbook' ? '📘' : '📚' }} {{ SOURCE_LABELS[s] }}
+        </button>
+      </div>
       <div class="group-title">每日新词量</div>
       <div class="seg">
         <button v-for="n in dailyOptions" :key="n" :class="{ on: store.state.settings.daily === n }" @click="setDaily(n)">
@@ -51,7 +74,7 @@ function handleReset() {
       <div class="group-title">选择范围</div>
       <div class="seg">
         <button v-for="u in unitOptions" :key="u.id" :class="{ on: store.state.settings.unit === u.id }"
-          @click="store.state.settings.unit = u.id">
+          @click="setUnit(u.id)">
           {{ u.name }}
         </button>
       </div>

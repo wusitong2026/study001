@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { WORDS } from '../data/words'
+import { SOURCE_LABELS, WORDS } from '../data/words'
+import type { WordSource } from '../types/word'
 import { useStudyStore } from '../composables/useStudyStore'
 
 const emit = defineEmits<{ start: [extra: boolean] }>()
@@ -29,8 +30,16 @@ const modes: { id: 'choice' | 'spell' | 'mixed'; icon: string; label: string }[]
   { id: 'mixed', icon: '🖼️✍️', label: '认词 + 拼写' }
 ]
 
+const sources: WordSource[] = ['textbook', 'extra']
+const sourceCount = (s: WordSource) => WORDS.filter((w) => w.source === s).length
+
 function setMode(id: 'choice' | 'spell' | 'mixed') {
   store.state.settings.mode = id
+}
+
+function setSource(s: WordSource) {
+  store.state.settings.source = s
+  store.state.settings.unit = 0
 }
 </script>
 
@@ -38,7 +47,7 @@ function setMode(id: 'choice' | 'spell' | 'mixed') {
   <section class="page">
     <div class="top">
       <div class="brand"><span class="logo">斩</span>斩词</div>
-      <span class="pill">中考核心 · {{ WORDS.length }} 词</span>
+      <span class="pill">{{ SOURCE_LABELS[store.state.settings.source] }} · {{ store.poolWords.value.length }} 词</span>
     </div>
     <div class="page-title">今天也要加油鸭</div>
     <p class="page-sub">{{ todayLabel }}</p>
@@ -66,7 +75,14 @@ function setMode(id: 'choice' | 'spell' | 'mixed') {
     </div>
 
     <div class="card mode-card">
-      <div class="mode-title">练习模式 <small>推荐「认词 + 拼写」，会认也会写</small></div>
+      <div class="mode-title">词库范围 <small>初中水平 · 易混词族辨析</small></div>
+      <div class="mode-seg">
+        <button v-for="s in sources" :key="s" :class="{ on: store.state.settings.source === s }"
+          @click="setSource(s)">
+          {{ s === 'textbook' ? '📘' : '📚' }} {{ SOURCE_LABELS[s] }} <small>{{ sourceCount(s) }}</small>
+        </button>
+      </div>
+      <div class="mode-title" style="margin-top: 14px">练习模式 <small>推荐「认词 + 拼写」，会认也会写</small></div>
       <div class="mode-seg">
         <button v-for="m in modes" :key="m.id" :class="{ on: store.state.settings.mode === m.id }"
           @click="setMode(m.id)">{{ m.icon }} {{ m.label }}</button>
@@ -82,7 +98,7 @@ function setMode(id: 'choice' | 'spell' | 'mixed') {
     <div class="section-title">学习节奏 <small>科学间隔，记得更牢</small></div>
     <div class="card rhythm">
       <div>🔁 <b>优先复习</b>：到期的旧词先出现，答错次日重现</div>
-      <div>🖼️ <b>图文联想</b>：同类场景四选一，建立画面记忆</div>
+      <div>🔍 <b>近义辨析</b>：同词族四选一，不再靠图片蒙答案</div>
       <div>✍️ <b>拼写巩固</b>：看中文、听发音拼出单词，逐字母纠错</div>
       <div>🔊 <b>听读结合</b>：点击发音，跟着读一遍效果更好</div>
     </div>
@@ -98,6 +114,7 @@ function setMode(id: 'choice' | 'spell' | 'mixed') {
 .mode-seg button { flex: 1; border: 1px solid var(--line); background: #fff; color: var(--muted);
   font-size: 12px; font-weight: 700; padding: 9px 4px; border-radius: 12px; cursor: pointer; font-family: inherit }
 .mode-seg button.on { background: var(--brand); border-color: var(--brand); color: #fff }
+.mode-seg button small { font-size: 10px; font-weight: 600; opacity: .75 }
 .rhythm { font-size: 13px; line-height: 1.9; color: var(--muted) }
 .rhythm b { color: var(--ink) }
 </style>

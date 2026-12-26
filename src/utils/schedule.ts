@@ -30,11 +30,12 @@ export function gradeRecord(prev: WordRecord, known: boolean): WordRecord {
   }
 }
 
-/** 从同一语义类别中抽取 3 个干扰项，保证画面风格与难度接近 */
+/** 从同一易混词族中抽取 3 个干扰项，确保四选一需要真正辨析近义词 */
 export function getDistractors(word: Word, pool: Word[]): Word[] {
-  const candidates = pool.filter(
-    (w) => w.c === word.c && w.w !== word.w && w.e !== word.e
-  )
+  const sameGroup = pool.filter((w) => w.c === word.c && w.w !== word.w && w.m !== word.m)
+  const candidates = sameGroup.length >= 3
+    ? sameGroup
+    : pool.filter((w) => w.pos.split('/')[0] === word.pos.split('/')[0] && w.w !== word.w && w.m !== word.m)
   for (let i = candidates.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1))
     ;[candidates[i], candidates[j]] = [candidates[j], candidates[i]]

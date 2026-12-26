@@ -3,7 +3,8 @@ import { WORDS } from '../data/words'
 import type { Checkin, QueueItem, StudyState, Word, WordRecord } from '../types/word'
 import { createRecord, dayOffset, gradeRecord, todayStr } from '../utils/schedule'
 
-const STORAGE_KEY = 'wordcard_junior_v1'
+const STORAGE_KEY = 'wordcard_junior_v2'
+const DEFAULT_SETTINGS = { daily: 10, unit: 0, mode: 'mixed' as const, source: 'textbook' as const }
 
 function loadState(): StudyState {
   try {
@@ -11,7 +12,7 @@ function loadState(): StudyState {
     if (raw) {
       const parsed = JSON.parse(raw) as Partial<StudyState>
       return {
-        settings: { daily: 10, unit: 0, mode: 'mixed', ...parsed.settings },
+        settings: { ...DEFAULT_SETTINGS, ...parsed.settings },
         records: parsed.records ?? {},
         checkins: parsed.checkins ?? {}
       }
@@ -19,7 +20,7 @@ function loadState(): StudyState {
   } catch {
     // 忽略损坏的本地缓存，回退到初始状态
   }
-  return { settings: { daily: 10, unit: 0, mode: 'mixed' }, records: {}, checkins: {} }
+  return { settings: { ...DEFAULT_SETTINGS }, records: {}, checkins: {} }
 }
 
 // 全局单例：保证首页、学习页、词书页、统计页共享同一份学习状态
@@ -31,12 +32,14 @@ watch(state, (value) => {
 
 export function useStudyStore() {
   const poolWords = computed<Word[]>(() =>
-    state.settings.unit ? WORDS.filter((w) => w.u === state.settings.unit) : WORDS
+    WORDS.filter(
+      (w) => w.source === state.settings.source && (!state.settings.unit || w.u === state.settings.unit)
+    )
   )
 
   const dueWords = computed<Word[]>(() => {
     const today = todayStr()
-    return WORDS.filter((w) => {
+    return poolWords.value.filter((w) => {
       const rec = state.records[w.w]
       return rec?.learned && rec.due <= today
     })
@@ -143,7 +146,7 @@ export function useStudyStore() {
   }
 
   function reset(): void {
-    state.settings = { daily: 10, unit: 0, mode: 'mixed' }
+    state.settings = { ...DEFAULT_SETTINGS }
     state.records = {}
     state.checkins = {}
   }

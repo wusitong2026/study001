@@ -28,9 +28,9 @@ const spellRightCount = ref(0)
 const spellAnsweredCount = ref(0)
 
 const stepLabel = computed(() => {
-  if (props.mode === 'choice') return '🖼️ 图文认词 · 单词 + 释义选图'
+  if (props.mode === 'choice') return '🖼️ 认词辨析 · 看单词选释义'
   if (props.mode === 'spell') return '✍️ 拼写专项 · 仅看释义'
-  if (phase.value === 'choose') return '🖼️✍️ 认词 + 拼写 · ① 认词（单词 + 释义）'
+  if (phase.value === 'choose') return '🖼️✍️ 认词 + 拼写 · ① 认词（单词 + 释义辨析）'
   if (phase.value === 'spell') return '🖼️✍️ 认词 + 拼写 · ② 拼写（仅释义）'
   return '🖼️✍️ 认词 + 拼写 · ③ 核对答案'
 })
@@ -116,25 +116,24 @@ onMounted(() => {
 
     <template v-if="current">
       <div v-if="mode === 'mixed' && phase !== 'choose'" class="choice-feedback">
-        🖼️ 选图结果：{{ choiceCorrect ? '选对了 ✓' : '选错了 ✗' }}
+        🖼️ 释义辨析：{{ choiceCorrect ? '选对了 ✓' : '选错了 ✗' }}
       </div>
 
       <div v-if="mode === 'choice' || (mode === 'mixed' && phase === 'choose')" class="word-card">
         <h2 class="word">{{ current.word.w }}</h2>
         <div class="phonetic">{{ current.word.p }} <span class="phonetic-pos">· {{ current.word.pos }}</span></div>
-        <div class="word-meaning">{{ current.word.m }}</div>
         <button class="speak" @click="speak(current.word.w)">🔊 听发音</button>
-        <div class="hint">选出与这个单词对应的图片</div>
+        <div class="hint">从 4 个近义释义中选出正确项</div>
         <div class="options">
           <button
             v-for="(opt, i) in options"
             :key="opt.w"
-            class="opt"
+            class="opt meaning-opt"
             :class="[`c${i + 1}`, optionClass(opt)]"
             :disabled="phase !== 'choose'"
             @click="choose(opt)"
           >
-            <span class="idx">{{ i + 1 }}</span>{{ opt.e }}
+            <span class="idx">{{ i + 1 }}</span><span>{{ opt.m }}</span>
           </button>
         </div>
       </div>
@@ -148,6 +147,7 @@ onMounted(() => {
 
       <div v-if="phase === 'reveal'" class="detail">
         <div class="detail-head">
+          <span class="em">{{ current.word.e }}</span>
           <span class="w">{{ current.word.w }}</span>
           <span class="pos">{{ current.word.pos }}</span>
           <span class="m">{{ current.word.m }}</span>
@@ -179,8 +179,11 @@ onMounted(() => {
 
 <style scoped>
 .phonetic-pos { opacity: .6 }
-.word-card .phonetic { margin-bottom: 4px }
-.word-meaning { font-size: 16px; font-weight: 700; color: var(--brand-dark); margin: 0 0 12px }
+.word-card .phonetic { margin-bottom: 12px }
+.meaning-opt { aspect-ratio: auto; min-height: 62px; padding: 14px 14px 14px 34px;
+  font-size: 14px; font-weight: 700; text-align: left; line-height: 1.35; color: var(--ink) }
+.meaning-opt .idx { left: 12px; top: 15px; font-size: 12px }
+.detail-head .em { font-size: 22px }
 .mode-line { font-size: 12px; color: var(--brand-dark); font-weight: 700; margin: -6px 0 12px 46px }
 .choice-feedback { font-size: 12px; font-weight: 700; color: var(--brand-dark);
   background: var(--brand-soft); border-radius: 99px; padding: 7px 13px; margin: -4px 0 10px; display: inline-block }

@@ -1,3 +1,5 @@
+export type WordSource = 'textbook' | 'extra'
+
 export interface Word {
   w: string
   p: string
@@ -9,6 +11,7 @@ export interface Word {
   c: string
   u: number
   tip: string
+  source: WordSource
 }
 
 export interface Unit {
@@ -40,6 +43,7 @@ export interface Settings {
   daily: number
   unit: number
   mode: StudyMode
+  source: WordSource
 }
 
 export interface StudyState {

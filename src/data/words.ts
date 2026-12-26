@@ -1,149 +1,230 @@
-import type { Unit, Word } from '../types/word'
+import type { Unit, Word, WordSource } from '../types/word'
 
+/** 单元/分类：1-5 为课本内（七年级~九年级），6-7 为课外拓展 */
 export const UNITS: Unit[] = [
-  {
-    "id": 1,
-    "name": "七年级上册"
-  },
-  {
-    "id": 2,
-    "name": "七年级下册"
-  },
-  {
-    "id": 3,
-    "name": "八年级上册"
-  },
-  {
-    "id": 4,
-    "name": "八年级下册"
-  },
-  {
-    "id": 5,
-    "name": "九年级"
-  }
+  { id: 1, name: '七年级' },
+  { id: 2, name: '七年级下' },
+  { id: 3, name: '八年级' },
+  { id: 4, name: '八年级下' },
+  { id: 5, name: '九年级' },
+  { id: 6, name: '课外·阅读高频' },
+  { id: 7, name: '课外·中考拓展' }
 ]
 
-export const WORDS: Word[] = [
-  {"w":"apple","p":"/ˈæpl/","pos":"n.","m":"苹果","ex":"I eat an apple every morning.","cn":"我每天早上吃一个苹果。","e":"🍎","c":"fruit","u":1,"tip":"a + pple，最熟悉的水果词"},
-  {"w":"banana","p":"/bəˈnɑːnə/","pos":"n.","m":"香蕉","ex":"The monkey likes bananas.","cn":"猴子喜欢香蕉。","e":"🍌","c":"fruit","u":1,"tip":"分三拍读：ba-na-na"},
-  {"w":"orange","p":"/ˈɒrɪndʒ/","pos":"n./adj.","m":"橙子；橙色的","ex":"This orange is very sweet.","cn":"这个橙子很甜。","e":"🍊","c":"fruit","u":1,"tip":"既可以是水果，也可以是颜色"},
-  {"w":"pear","p":"/peə(r)/","pos":"n.","m":"梨","ex":"Would you like a pear?","cn":"你想要一个梨吗？","e":"🍐","c":"fruit","u":1,"tip":"和 pair（一双）同音"},
-  {"w":"grape","p":"/ɡreɪp/","pos":"n.","m":"葡萄","ex":"She bought some grapes.","cn":"她买了一些葡萄。","e":"🍇","c":"fruit","u":2,"tip":"常以复数 grapes 出现"},
-  {"w":"watermelon","p":"/ˈwɔːtəmelən/","pos":"n.","m":"西瓜","ex":"Watermelon is popular in summer.","cn":"西瓜在夏天很受欢迎。","e":"🍉","c":"fruit","u":2,"tip":"water + melon = 水做的瓜"},
-  {"w":"strawberry","p":"/ˈstrɔːbəri/","pos":"n.","m":"草莓","ex":"The cake has strawberries on top.","cn":"蛋糕上面有草莓。","e":"🍓","c":"fruit","u":3,"tip":"straw(稻草) + berry(浆果)"},
-  {"w":"peach","p":"/piːtʃ/","pos":"n.","m":"桃子","ex":"This peach tastes delicious.","cn":"这个桃子尝起来很美味。","e":"🍑","c":"fruit","u":3,"tip":"和 beach（沙滩）只差一个字母"},
-  {"w":"bread","p":"/bred/","pos":"n.","m":"面包","ex":"I have bread for breakfast.","cn":"我早餐吃面包。","e":"🍞","c":"food","u":1,"tip":"不可数名词，不能说 a bread"},
-  {"w":"rice","p":"/raɪs/","pos":"n.","m":"米饭；大米","ex":"We eat rice for lunch.","cn":"我们午饭吃米饭。","e":"🍚","c":"food","u":1,"tip":"不可数名词"},
-  {"w":"noodles","p":"/ˈnuːdlz/","pos":"n.","m":"面条","ex":"My mother makes noodles.","cn":"我妈妈做面条。","e":"🍜","c":"food","u":1,"tip":"常用复数形式 noodles"},
-  {"w":"egg","p":"/eɡ/","pos":"n.","m":"鸡蛋","ex":"There is an egg on the plate.","cn":"盘子里有一个鸡蛋。","e":"🥚","c":"food","u":1,"tip":"an egg（元音前用 an）"},
-  {"w":"cake","p":"/keɪk/","pos":"n.","m":"蛋糕","ex":"She made a birthday cake.","cn":"她做了一个生日蛋糕。","e":"🍰","c":"food","u":2,"tip":"和 make 押韵"},
-  {"w":"dumpling","p":"/ˈdʌmplɪŋ/","pos":"n.","m":"饺子","ex":"We eat dumplings at Spring Festival.","cn":"我们春节吃饺子。","e":"🥟","c":"food","u":2,"tip":"中文音译也能记住：dumpling"},
-  {"w":"soup","p":"/suːp/","pos":"n.","m":"汤","ex":"The soup is too hot.","cn":"这汤太烫了。","e":"🍲","c":"food","u":3,"tip":"和 group（小组）押韵"},
-  {"w":"hamburger","p":"/ˈhæmbɜːɡə(r)/","pos":"n.","m":"汉堡包","ex":"He had a hamburger and fries.","cn":"他吃了一个汉堡和薯条。","e":"🍔","c":"food","u":3,"tip":"ham(火腿) + burger"},
-  {"w":"water","p":"/ˈwɔːtə(r)/","pos":"n.","m":"水","ex":"Please drink more water.","cn":"请多喝水。","e":"💧","c":"drink","u":1,"tip":"不可数名词"},
-  {"w":"milk","p":"/mɪlk/","pos":"n.","m":"牛奶","ex":"A glass of milk, please.","cn":"请来一杯牛奶。","e":"🥛","c":"drink","u":1,"tip":"a glass of milk 一杯牛奶"},
-  {"w":"juice","p":"/dʒuːs/","pos":"n.","m":"果汁","ex":"I would like some orange juice.","cn":"我想要一些橙汁。","e":"🧃","c":"drink","u":1,"tip":"字母组合 ui 读 /uː/"},
-  {"w":"tea","p":"/tiː/","pos":"n.","m":"茶","ex":"My grandfather drinks tea every day.","cn":"我爷爷每天喝茶。","e":"🍵","c":"drink","u":2,"tip":"和 sea（海）同音不同义"},
-  {"w":"coffee","p":"/ˈkɒfi/","pos":"n.","m":"咖啡","ex":"Dad needs a cup of coffee.","cn":"爸爸需要一杯咖啡。","e":"☕","c":"drink","u":3,"tip":"双写 f，两个 e 结尾"},
-  {"w":"cat","p":"/kæt/","pos":"n.","m":"猫","ex":"The cat is sleeping on the sofa.","cn":"猫正睡在沙发上。","e":"🐱","c":"animal","u":1,"tip":"短元音 /æ/"},
-  {"w":"dog","p":"/dɒɡ/","pos":"n.","m":"狗","ex":"My dog can run very fast.","cn":"我的狗跑得很快。","e":"🐶","c":"animal","u":1,"tip":"和 hot、box 押韵"},
-  {"w":"bird","p":"/bɜːd/","pos":"n.","m":"鸟","ex":"A bird is singing in the tree.","cn":"一只鸟在树上唱歌。","e":"🐦","c":"animal","u":1,"tip":"ir 组合读 /ɜː/"},
-  {"w":"tiger","p":"/ˈtaɪɡə(r)/","pos":"n.","m":"老虎","ex":"The tiger is the king of animals.","cn":"老虎是百兽之王。","e":"🐯","c":"animal","u":2,"tip":"和 China 一样，首字母大写表\"中国\""},
-  {"w":"elephant","p":"/ˈelɪfənt/","pos":"n.","m":"大象","ex":"An elephant has a long nose.","cn":"大象有长鼻子。","e":"🐘","c":"animal","u":2,"tip":"an elephant（元音开头）"},
-  {"w":"panda","p":"/ˈpændə/","pos":"n.","m":"熊猫","ex":"Pandas live in China.","cn":"熊猫生活在中国。","e":"🐼","c":"animal","u":2,"tip":"中国国宝，一眼记住"},
-  {"w":"monkey","p":"/ˈmʌŋki/","pos":"n.","m":"猴子","ex":"The monkey is climbing the tree.","cn":"猴子正在爬树。","e":"🐵","c":"animal","u":3,"tip":"mon + key（钥匙）"},
-  {"w":"rabbit","p":"/ˈræbɪt/","pos":"n.","m":"兔子","ex":"The rabbit has long ears.","cn":"兔子有长耳朵。","e":"🐰","c":"animal","u":3,"tip":"双写 b"},
-  {"w":"father","p":"/ˈfɑːðə(r)/","pos":"n.","m":"父亲","ex":"My father is a doctor.","cn":"我爸爸是医生。","e":"👨","c":"family","u":1,"tip":"口语常说 dad"},
-  {"w":"mother","p":"/ˈmʌðə(r)/","pos":"n.","m":"母亲","ex":"My mother cooks well.","cn":"我妈妈做饭很好吃。","e":"👩","c":"family","u":1,"tip":"口语常说 mum / mom"},
-  {"w":"brother","p":"/ˈbrʌðə(r)/","pos":"n.","m":"兄弟","ex":"I have one brother.","cn":"我有一个兄弟。","e":"👦","c":"family","u":1,"tip":"bro + ther"},
-  {"w":"sister","p":"/ˈsɪstə(r)/","pos":"n.","m":"姐妹","ex":"She is my younger sister.","cn":"她是我妹妹。","e":"👧","c":"family","u":1,"tip":"和 sit（坐）开头相同"},
-  {"w":"grandfather","p":"/ˈɡrænfɑːðə(r)/","pos":"n.","m":"祖父；外祖父","ex":"My grandfather is seventy.","cn":"我爷爷七十岁了。","e":"👴","c":"family","u":2,"tip":"grand(隔一代) + father"},
-  {"w":"grandmother","p":"/ˈɡrænmʌðə(r)/","pos":"n.","m":"祖母；外祖母","ex":"We visit my grandmother on Sunday.","cn":"我们周日去看奶奶。","e":"👵","c":"family","u":2,"tip":"grand + mother"},
-  {"w":"teacher","p":"/ˈtiːtʃə(r)/","pos":"n.","m":"老师","ex":"Our English teacher is kind.","cn":"我们的英语老师很和蔼。","e":"👩‍🏫","c":"school","u":1,"tip":"teach(教) + er(人)"},
-  {"w":"student","p":"/ˈstjuːdnt/","pos":"n.","m":"学生","ex":"There are forty students in our class.","cn":"我们班有四十名学生。","e":"🧑‍🎓","c":"school","u":1,"tip":"study 的名词亲戚"},
-  {"w":"classroom","p":"/ˈklɑːsruːm/","pos":"n.","m":"教室","ex":"Our classroom is bright.","cn":"我们的教室很明亮。","e":"🏫","c":"school","u":1,"tip":"class + room 合成词"},
-  {"w":"book","p":"/bʊk/","pos":"n.","m":"书","ex":"This book is very interesting.","cn":"这本书很有趣。","e":"📖","c":"school","u":1,"tip":"book 也作\"预订\"讲"},
-  {"w":"pencil","p":"/ˈpensl/","pos":"n.","m":"铅笔","ex":"May I borrow your pencil?","cn":"我可以借你的铅笔吗？","e":"✏️","c":"school","u":1,"tip":"pen + cil，别和 pen 混"},
-  {"w":"ruler","p":"/ˈruːlə(r)/","pos":"n.","m":"尺子","ex":"I need a ruler to draw a line.","cn":"我需要一把尺子画线。","e":"📏","c":"school","u":2,"tip":"rule(规则) + r"},
-  {"w":"backpack","p":"/ˈbækpæk/","pos":"n.","m":"书包；背包","ex":"His backpack is very heavy.","cn":"他的书包很重。","e":"🎒","c":"school","u":3,"tip":"back(背) + pack(包)"},
-  {"w":"head","p":"/hed/","pos":"n.","m":"头","ex":"Use your head to think.","cn":"动动脑筋想一想。","e":"👤","c":"body","u":2,"tip":"headache = 头痛"},
-  {"w":"eye","p":"/aɪ/","pos":"n.","m":"眼睛","ex":"Close your eyes and rest.","cn":"闭上眼睛休息一下。","e":"👁️","c":"body","u":2,"tip":"和 I 同音"},
-  {"w":"ear","p":"/ɪə(r)/","pos":"n.","m":"耳朵","ex":"She has a cold in her ear.","cn":"她耳朵有点不舒服。","e":"👂","c":"body","u":2,"tip":"hear（听见）里有 ear"},
-  {"w":"nose","p":"/nəʊz/","pos":"n.","m":"鼻子","ex":"The dog has a good nose.","cn":"狗的鼻子很灵。","e":"👃","c":"body","u":2,"tip":"和 rose（玫瑰）押韵"},
-  {"w":"mouth","p":"/maʊθ/","pos":"n.","m":"嘴","ex":"Don't talk with your mouth full.","cn":"嘴里有食物时不要说话。","e":"👄","c":"body","u":2,"tip":"复数是 mouths，注意 /ðz/"},
-  {"w":"hand","p":"/hænd/","pos":"n.","m":"手","ex":"Raise your hand if you know.","cn":"知道就举手。","e":"✋","c":"body","u":2,"tip":"hand in 上交；give a hand 帮忙"},
-  {"w":"bus","p":"/bʌs/","pos":"n.","m":"公共汽车","ex":"I go to school by bus.","cn":"我坐公交车上学。","e":"🚌","c":"transport","u":2,"tip":"by bus 坐公交，中间不加冠词"},
-  {"w":"car","p":"/kɑː(r)/","pos":"n.","m":"小汽车","ex":"My father drives a car.","cn":"我爸爸开小汽车。","e":"🚗","c":"transport","u":2,"tip":"by car 开车"},
-  {"w":"bike","p":"/baɪk/","pos":"n.","m":"自行车","ex":"She rides a bike to school.","cn":"她骑自行车上学。","e":"🚲","c":"transport","u":2,"tip":"全称 bicycle，bi 表示\"二\""},
-  {"w":"train","p":"/treɪn/","pos":"n.","m":"火车","ex":"The train leaves at eight.","cn":"火车八点出发。","e":"🚆","c":"transport","u":3,"tip":"train 还有\"训练\"的意思"},
-  {"w":"plane","p":"/pleɪn/","pos":"n.","m":"飞机","ex":"We went to Beijing by plane.","cn":"我们坐飞机去了北京。","e":"✈️","c":"transport","u":3,"tip":"全称 airplane"},
-  {"w":"ship","p":"/ʃɪp/","pos":"n.","m":"船","ex":"A big ship is on the sea.","cn":"海上有一艘大船。","e":"🚢","c":"transport","u":3,"tip":"和 sheep（绵羊）只差一个字母"},
-  {"w":"sunny","p":"/ˈsʌni/","pos":"adj.","m":"晴朗的","ex":"It is sunny today.","cn":"今天天气晴朗。","e":"☀️","c":"weather","u":2,"tip":"sun 双写 n + y"},
-  {"w":"rainy","p":"/ˈreɪni/","pos":"adj.","m":"下雨的","ex":"Take an umbrella on rainy days.","cn":"下雨天带把伞。","e":"🌧️","c":"weather","u":2,"tip":"rain + y 变形容词"},
-  {"w":"cloudy","p":"/ˈklaʊdi/","pos":"adj.","m":"多云的","ex":"The sky is cloudy this afternoon.","cn":"今天下午多云。","e":"☁️","c":"weather","u":2,"tip":"cloud(云) + y"},
-  {"w":"windy","p":"/ˈwɪndi/","pos":"adj.","m":"有风的","ex":"It is windy, so fly a kite.","cn":"有风，去放风筝吧。","e":"🌬️","c":"weather","u":2,"tip":"wind(风) + y"},
-  {"w":"snowy","p":"/ˈsnəʊi/","pos":"adj.","m":"下雪的","ex":"It is snowy in winter here.","cn":"这里冬天会下雪。","e":"❄️","c":"weather","u":2,"tip":"snow + y"},
-  {"w":"cold","p":"/kəʊld/","pos":"adj./n.","m":"寒冷的；感冒","ex":"It is cold outside.","cn":"外面很冷。","e":"🥶","c":"weather","u":2,"tip":"have a cold 患感冒"},
-  {"w":"hot","p":"/hɒt/","pos":"adj.","m":"炎热的；辣的","ex":"Summer in Guangzhou is hot.","cn":"广州的夏天很热。","e":"🔥","c":"weather","u":2,"tip":"反义词 cold"},
-  {"w":"mountain","p":"/ˈmaʊntən/","pos":"n.","m":"高山","ex":"We climbed the mountain last week.","cn":"我们上周爬了山。","e":"⛰️","c":"nature","u":3,"tip":"mount(登上) + ain"},
-  {"w":"river","p":"/ˈrɪvə(r)/","pos":"n.","m":"河流","ex":"The Yangtze River is very long.","cn":"长江很长。","e":"🏞️","c":"nature","u":3,"tip":"专有名词长江要大写"},
-  {"w":"sea","p":"/siː/","pos":"n.","m":"海","ex":"Many fish live in the sea.","cn":"许多鱼生活在海里。","e":"🌊","c":"nature","u":3,"tip":"和 see（看见）同音"},
-  {"w":"forest","p":"/ˈfɒrɪst/","pos":"n.","m":"森林","ex":"There are many trees in the forest.","cn":"森林里有很多树。","e":"🌲","c":"nature","u":4,"tip":"for + est，记住\"很多树的地方\""},
-  {"w":"flower","p":"/ˈflaʊə(r)/","pos":"n.","m":"花","ex":"The flowers smell sweet.","cn":"这些花闻起来很香。","e":"🌸","c":"nature","u":3,"tip":"和 flour（面粉）同音"},
-  {"w":"star","p":"/stɑː(r)/","pos":"n.","m":"星星；明星","ex":"We can see stars at night.","cn":"晚上我们能看见星星。","e":"⭐","c":"nature","u":3,"tip":"star 也指\"明星\""},
-  {"w":"house","p":"/haʊs/","pos":"n.","m":"房子","ex":"Their house is near the park.","cn":"他们家在公园附近。","e":"🏠","c":"house","u":2,"tip":"指建筑物；home 指\"家\""},
-  {"w":"door","p":"/dɔː(r)/","pos":"n.","m":"门","ex":"Please close the door.","cn":"请关门。","e":"🚪","c":"house","u":2,"tip":"和 floor（地板）押韵"},
-  {"w":"window","p":"/ˈwɪndəʊ/","pos":"n.","m":"窗户","ex":"Open the window, please.","cn":"请打开窗户。","e":"🪟","c":"house","u":2,"tip":"wind(风) + ow，风吹进来的地方"},
-  {"w":"bed","p":"/bed/","pos":"n.","m":"床","ex":"It is time to go to bed.","cn":"该上床睡觉了。","e":"🛏️","c":"house","u":2,"tip":"go to bed 去睡觉"},
-  {"w":"chair","p":"/tʃeə(r)/","pos":"n.","m":"椅子","ex":"Sit on the chair, please.","cn":"请坐在椅子上。","e":"🪑","c":"house","u":2,"tip":"和 hair（头发）押韵"},
-  {"w":"garden","p":"/ˈɡɑːdn/","pos":"n.","m":"花园","ex":"Grandma grows flowers in the garden.","cn":"奶奶在花园里种花。","e":"🪴","c":"house","u":4,"tip":"gar + den"},
-  {"w":"shirt","p":"/ʃɜːt/","pos":"n.","m":"衬衫","ex":"He wears a white shirt.","cn":"他穿着一件白衬衫。","e":"👕","c":"clothes","u":3,"tip":"和 skirt（裙子）只差首辅音"},
-  {"w":"trousers","p":"/ˈtraʊzəz/","pos":"n.","m":"裤子","ex":"These trousers are too long.","cn":"这条裤子太长了。","e":"👖","c":"clothes","u":3,"tip":"恒用复数：a pair of trousers"},
-  {"w":"shoes","p":"/ʃuːz/","pos":"n.","m":"鞋","ex":"I bought a new pair of shoes.","cn":"我买了一双新鞋。","e":"👟","c":"clothes","u":3,"tip":"一双用 a pair of shoes"},
-  {"w":"coat","p":"/kəʊt/","pos":"n.","m":"外套；大衣","ex":"Put on your coat, it is cold.","cn":"穿上外套，天冷。","e":"🧥","c":"clothes","u":3,"tip":"和 boat（船）押韵"},
-  {"w":"dress","p":"/dres/","pos":"n./v.","m":"连衣裙；穿衣","ex":"Her dress is beautiful.","cn":"她的连衣裙很漂亮。","e":"👗","c":"clothes","u":3,"tip":"get dressed 穿好衣服"},
-  {"w":"hat","p":"/hæt/","pos":"n.","m":"帽子","ex":"Wear a hat in the sun.","cn":"晒太阳时戴顶帽子。","e":"🎩","c":"clothes","u":3,"tip":"hat 有帽檐，cap 多为鸭舌帽"},
-  {"w":"happy","p":"/ˈhæpi/","pos":"adj.","m":"高兴的","ex":"We are happy to see you.","cn":"见到你我们很高兴。","e":"😊","c":"feeling","u":2,"tip":"反义词 sad"},
-  {"w":"sad","p":"/sæd/","pos":"adj.","m":"伤心的","ex":"Don't be sad about the exam.","cn":"别为考试难过。","e":"😢","c":"feeling","u":2,"tip":"和 bad、had 押韵"},
-  {"w":"angry","p":"/ˈæŋɡri/","pos":"adj.","m":"生气的","ex":"He was angry with his brother.","cn":"他对弟弟生气了。","e":"😠","c":"feeling","u":4,"tip":"be angry with sb. 生某人的气"},
-  {"w":"afraid","p":"/əˈfreɪd/","pos":"adj.","m":"害怕的","ex":"I am afraid of the dark.","cn":"我怕黑。","e":"😨","c":"feeling","u":4,"tip":"be afraid of 害怕……"},
-  {"w":"tired","p":"/ˈtaɪəd/","pos":"adj.","m":"疲倦的","ex":"I feel tired after running.","cn":"跑步后我觉得累。","e":"🥱","c":"feeling","u":4,"tip":"be tired of 厌倦……"},
-  {"w":"excited","p":"/ɪkˈsaɪtɪd/","pos":"adj.","m":"兴奋的","ex":"The children are excited about the trip.","cn":"孩子们对这次旅行很兴奋。","e":"🤩","c":"feeling","u":5,"tip":"修饰人用 excited，修饰事物用 exciting"},
-  {"w":"big","p":"/bɪɡ/","pos":"adj.","m":"大的","ex":"That is a big city.","cn":"那是一座大城市。","e":"🏔️","c":"adjective","u":1,"tip":"比较级 bigger，双写 g"},
-  {"w":"small","p":"/smɔːl/","pos":"adj.","m":"小的","ex":"I live in a small town.","cn":"我住在一个小镇。","e":"🔹","c":"adjective","u":1,"tip":"反义词 big"},
-  {"w":"tall","p":"/tɔːl/","pos":"adj.","m":"高的","ex":"My brother is very tall.","cn":"我哥哥个子很高。","e":"🦒","c":"adjective","u":2,"tip":"形容人/树高用 tall，不用 high"},
-  {"w":"fast","p":"/fɑːst/","pos":"adj./adv.","m":"快的；快地","ex":"He runs very fast.","cn":"他跑得很快。","e":"⚡","c":"adjective","u":3,"tip":"反义词 slow"},
-  {"w":"slow","p":"/sləʊ/","pos":"adj.","m":"慢的","ex":"The old man walks slowly.","cn":"老人走得很慢。","e":"🐢","c":"adjective","u":3,"tip":"副词是 slowly"},
-  {"w":"beautiful","p":"/ˈbjuːtɪfl/","pos":"adj.","m":"美丽的","ex":"What a beautiful flower!","cn":"多漂亮的一朵花啊！","e":"💎","c":"adjective","u":3,"tip":"beauty(美) + ful(充满)"},
-  {"w":"important","p":"/ɪmˈpɔːtnt/","pos":"adj.","m":"重要的","ex":"English is an important subject.","cn":"英语是一门重要的学科。","e":"❗","c":"adjective","u":4,"tip":"It is important to do sth."},
-  {"w":"difficult","p":"/ˈdɪfɪkəlt/","pos":"adj.","m":"困难的","ex":"This math problem is difficult.","cn":"这道数学题很难。","e":"🧩","c":"adjective","u":4,"tip":"反义词 easy"},
-  {"w":"run","p":"/rʌn/","pos":"v.","m":"跑；经营","ex":"I run on the playground every day.","cn":"我每天在操场上跑步。","e":"🏃","c":"action","u":2,"tip":"run - ran - run（不规则动词）"},
-  {"w":"jump","p":"/dʒʌmp/","pos":"v.","m":"跳","ex":"The children jump with joy.","cn":"孩子们高兴地跳起来。","e":"🤸","c":"action","u":2,"tip":"jump into 跳进"},
-  {"w":"swim","p":"/swɪm/","pos":"v.","m":"游泳","ex":"Can you swim?","cn":"你会游泳吗？","e":"🏊","c":"action","u":2,"tip":"swim - swam - swum，双写 m 加 ing"},
-  {"w":"walk","p":"/wɔːk/","pos":"v./n.","m":"走路；散步","ex":"Let's walk to the park.","cn":"我们走去公园吧。","e":"🚶","c":"action","u":2,"tip":"和 talk（说话）押韵"},
-  {"w":"eat","p":"/iːt/","pos":"v.","m":"吃","ex":"We eat lunch at twelve.","cn":"我们十二点吃午饭。","e":"🍴","c":"action","u":1,"tip":"eat - ate - eaten"},
-  {"w":"drink","p":"/drɪŋk/","pos":"v.","m":"喝","ex":"Drink a glass of water.","cn":"喝一杯水。","e":"🥤","c":"action","u":1,"tip":"drink - drank - drunk"},
-  {"w":"sleep","p":"/sliːp/","pos":"v.","m":"睡觉","ex":"Babies sleep a lot.","cn":"婴儿睡得很多。","e":"😴","c":"action","u":2,"tip":"sleep - slept - slept"},
-  {"w":"read","p":"/riːd/","pos":"v.","m":"读；阅读","ex":"I read a book before bed.","cn":"我睡前读一本书。","e":"📚","c":"action","u":2,"tip":"过去式 read 拼写不变，读 /red/"},
-  {"w":"write","p":"/raɪt/","pos":"v.","m":"写","ex":"Please write your name here.","cn":"请在这里写下你的名字。","e":"✍️","c":"action","u":2,"tip":"w 不发音，和 right 同音"},
-  {"w":"sing","p":"/sɪŋ/","pos":"v.","m":"唱歌","ex":"She can sing very well.","cn":"她唱歌很好听。","e":"🎤","c":"action","u":3,"tip":"sing - sang - sung；singer 歌手"},
-  {"w":"draw","p":"/drɔː/","pos":"v.","m":"画（画）","ex":"He likes to draw animals.","cn":"他喜欢画动物。","e":"🎨","c":"action","u":3,"tip":"draw - drew - drawn"},
-  {"w":"cook","p":"/kʊk/","pos":"v./n.","m":"烹饪；厨师","ex":"My dad cooks dinner.","cn":"我爸爸做晚饭。","e":"🍳","c":"action","u":4,"tip":"cook 既可作动词也可指\"厨师\""},
-  {"w":"morning","p":"/ˈmɔːnɪŋ/","pos":"n.","m":"早晨；上午","ex":"Good morning, class!","cn":"同学们，早上好！","e":"🌅","c":"time","u":1,"tip":"in the morning 在上午"},
-  {"w":"afternoon","p":"/ˌɑːftəˈnuːn/","pos":"n.","m":"下午","ex":"We have PE in the afternoon.","cn":"我们下午有体育课。","e":"🌤️","c":"time","u":1,"tip":"after + noon(中午)"},
-  {"w":"evening","p":"/ˈiːvnɪŋ/","pos":"n.","m":"傍晚；晚上","ex":"We watch TV in the evening.","cn":"我们晚上看电视。","e":"🌇","c":"time","u":1,"tip":"in the evening 在晚上"},
-  {"w":"night","p":"/naɪt/","pos":"n.","m":"夜晚","ex":"The stars shine at night.","cn":"夜里星星闪烁。","e":"🌙","c":"time","u":1,"tip":"at night 在夜里（不用 in）"},
-  {"w":"today","p":"/təˈdeɪ/","pos":"adv./n.","m":"今天","ex":"What day is it today?","cn":"今天星期几？","e":"📅","c":"time","u":1,"tip":"to + day，前面不加介词"},
-  {"w":"red","p":"/red/","pos":"adj./n.","m":"红色的；红色","ex":"The flag is red.","cn":"这面旗帜是红色的。","e":"🔴","c":"color","u":1,"tip":"和 bed、head 押韵"},
-  {"w":"blue","p":"/bluː/","pos":"adj./n.","m":"蓝色的；蓝色","ex":"The sky is blue.","cn":"天空是蓝色的。","e":"🔵","c":"color","u":1,"tip":"和 glue（胶水）押韵"},
-  {"w":"green","p":"/ɡriːn/","pos":"adj./n.","m":"绿色的；绿色","ex":"The leaves are green in spring.","cn":"春天树叶是绿色的。","e":"🟢","c":"color","u":1,"tip":"green 也可指\"环保的\""},
-  {"w":"yellow","p":"/ˈjeləʊ/","pos":"adj./n.","m":"黄色的；黄色","ex":"Bananas are yellow.","cn":"香蕉是黄色的。","e":"🟡","c":"color","u":1,"tip":"y 开头，和 yes 同辅音"},
-  {"w":"black","p":"/blæk/","pos":"adj./n.","m":"黑色的；黑色","ex":"The cat is black and white.","cn":"这只猫是黑白相间的。","e":"⚫","c":"color","u":1,"tip":"blackboard 黑板"},
-  {"w":"white","p":"/waɪt/","pos":"adj./n.","m":"白色的；白色","ex":"Snow is white.","cn":"雪是白色的。","e":"⚪","c":"color","u":1,"tip":"和 write（写）同音"},
-  {"w":"park","p":"/pɑːk/","pos":"n.","m":"公园","ex":"We fly kites in the park.","cn":"我们在公园放风筝。","e":"🌳","c":"place","u":3,"tip":"park 也作\"停车\"讲"},
-  {"w":"hospital","p":"/ˈhɒspɪtl/","pos":"n.","m":"医院","ex":"He is ill and goes to hospital.","cn":"他生病去医院了。","e":"🏥","c":"place","u":3,"tip":"go to hospital 去看病（英式）"},
-  {"w":"shop","p":"/ʃɒp/","pos":"n./v.","m":"商店；购物","ex":"The shop closes at nine.","cn":"这家店九点关门。","e":"🏪","c":"place","u":3,"tip":"go shopping 去购物"},
-  {"w":"bank","p":"/bæŋk/","pos":"n.","m":"银行；河岸","ex":"The bank is next to the school.","cn":"银行在学校旁边。","e":"🏦","c":"place","u":4,"tip":"river bank 河岸"},
-  {"w":"cinema","p":"/ˈsɪnəmə/","pos":"n.","m":"电影院","ex":"Let's go to the cinema tonight.","cn":"今晚我们去看电影吧。","e":"🎬","c":"place","u":4,"tip":"go to the cinema 看电影"},
-  {"w":"station","p":"/ˈsteɪʃn/","pos":"n.","m":"车站","ex":"The train station is over there.","cn":"火车站在那边。","e":"🚉","c":"place","u":4,"tip":"stand(站) 的名词亲戚"},
+/** 每个词族 4 个易混/近义词，作为四选一的干扰项来源 */
+type Row = [string, string, string, string, string, string, string, string, number, string, WordSource]
+
+const rows: Row[] = [
+  // ── 课本内 100 词（中考核心，易混词族辨析）──
+  // 借还
+  ['borrow', '/ˈbɒrəʊ/', 'v.', '借入', 'May I borrow your ruler?', '我可以借你的尺子吗？', '📥', '借还', 2, 'borrow：从别人那里借进来', 'textbook'],
+  ['lend', '/lend/', 'v.', '借给', 'Could you lend me a hand?', '你能帮我一下吗？', '📤', '借还', 2, 'lend：把自己的借给别人', 'textbook'],
+  ['keep', '/kiːp/', 'v.', '保留；借用（多久）', 'You can keep the book for two weeks.', '这本书你可以借两周。', '📦', '借还', 2, '表示「借多久」要用延续性动词 keep', 'textbook'],
+  ['return', '/rɪˈtɜːn/', 'v.', '归还', 'Please return the book on time.', '请按时还书。', '↩️', '借还', 2, 're-（回）+ turn（转）= 转回去', 'textbook'],
+  // 花费
+  ['spend', '/spend/', 'v.', '花费（时间/钱）', 'I spend an hour reading every day.', '我每天花一小时读书。', '⏳', '花费', 2, '主语是人：spend ... on / doing', 'textbook'],
+  ['cost', '/kɒst/', 'v.', '花费（钱）', 'The dictionary cost me 50 yuan.', '这本词典花了我 50 元。', '💰', '花费', 2, '主语是物，不能用「人」作宾语', 'textbook'],
+  ['take', '/teɪk/', 'v.', '花费（时间）', 'It takes me ten minutes to walk there.', '走路去那儿要十分钟。', '🕒', '花费', 2, 'It takes sb. + 时间 + to do', 'textbook'],
+  ['pay', '/peɪ/', 'v.', '支付', 'I paid 20 yuan for the ticket.', '我付了 20 元买票。', '🧾', '花费', 2, 'pay ... for ... 为某物付款', 'textbook'],
+  // 说
+  ['say', '/seɪ/', 'v.', '说（内容）', 'He said he was busy.', '他说他很忙。', '💬', '说', 1, 'say 后接说的具体内容', 'textbook'],
+  ['speak', '/spiːk/', 'v.', '说（语言）', 'She speaks English well.', '她英语说得很好。', '🗣️', '说', 1, 'speak + 语言名称', 'textbook'],
+  ['tell', '/tel/', 'v.', '告诉；讲述', 'Tell me the truth, please.', '请告诉我真相。', '📢', '说', 1, 'tell sb. sth. 接双宾语', 'textbook'],
+  ['talk', '/tɔːk/', 'v.', '交谈', 'We talked about the film.', '我们聊了那部电影。', '👥', '说', 1, 'talk about / with 侧重「交谈」', 'textbook'],
+  // 看
+  ['look', '/lʊk/', 'v.', '看（动作）', 'Look at the blackboard.', '看黑板。', '👀', '看', 1, '强调「看」的动作，后接 at', 'textbook'],
+  ['see', '/siː/', 'v.', '看见（结果）', 'I saw a bird in the tree.', '我看见树上有一只鸟。', '👁️', '看', 1, '强调「看见」的结果', 'textbook'],
+  ['watch', '/wɒtʃ/', 'v.', '观看（动态画面）', 'They watched a football match.', '他们看了一场足球赛。', '📺', '看', 1, '看比赛、电视等会变化的画面', 'textbook'],
+  ['notice', '/ˈnəʊtɪs/', 'v.', '注意到', 'Did you notice the sign?', '你注意到那个标志了吗？', '🔍', '看', 1, '强调察觉到细节', 'textbook'],
+  // 听
+  ['hear', '/hɪə/', 'v.', '听见（结果）', "I can't hear you clearly.", '我听不清你说的话。', '👂', '听', 1, '强调「听见」的结果', 'textbook'],
+  ['listen', '/ˈlɪsn/', 'v.', '听（动作）', 'Listen to the tape carefully.', '仔细听录音。', '🎧', '听', 1, '强调「听」的动作，后接 to', 'textbook'],
+  ['sound', '/saʊnd/', 'v.', '听起来', 'That sounds like a good idea.', '那听起来是个好主意。', '🔊', '听', 1, '系动词，后接形容词或 like', 'textbook'],
+  ['voice', '/vɔɪs/', 'n.', '嗓音', 'She has a sweet voice.', '她嗓音甜美。', '🎤', '听', 1, '专指人的声音，区别于 sound 泛指声响', 'textbook'],
+  // 穿戴
+  ['wear', '/weə/', 'v.', '穿着（状态）', 'He wears a blue jacket today.', '他今天穿着蓝夹克。', '🧥', '穿戴', 2, '表示「穿着」的状态', 'textbook'],
+  ['dress', '/dres/', 'v.', '给……穿衣', 'She dressed her son quickly.', '她很快给儿子穿好衣服。', '👗', '穿戴', 2, 'dress sb.：宾语是人', 'textbook'],
+  ['carry', '/ˈkæri/', 'v.', '携带；搬运', 'Could you carry this box?', '你能搬这个箱子吗？', '🧳', '穿戴', 2, '强调「搬运/随身携带」', 'textbook'],
+  ['fit', '/fɪt/', 'v.', '合身', "This coat doesn't fit me.", '这件外套不合身。', '👕', '穿戴', 2, '指尺寸、大小合适', 'textbook'],
+  // 到达
+  ['arrive', '/əˈraɪv/', 'v.', '到达', 'We arrived at the station late.', '我们很晚才到车站。', '🚉', '到达', 2, 'arrive at / in + 地点', 'textbook'],
+  ['reach', '/riːtʃ/', 'v.', '到达；够到', 'They reached the top at noon.', '他们中午登顶。', '🏔️', '到达', 2, '及物动词，直接接地点，不加介词', 'textbook'],
+  ['attend', '/əˈtend/', 'v.', '出席；参加', 'All students attended the meeting.', '全体学生参加了会议。', '🪑', '到达', 2, '正式「出席」会议或课程', 'textbook'],
+  ['enter', '/ˈentə/', 'v.', '进入', 'He entered the room quietly.', '他悄悄走进房间。', '🚪', '到达', 2, '及物动词，不说 enter into', 'textbook'],
+  // 给予
+  ['give', '/ɡɪv/', 'v.', '给', 'She gave me a book.', '她给了我一本书。', '🎁', '给予', 3, 'give sb. sth. = give sth. to sb.', 'textbook'],
+  ['offer', '/ˈɒfə/', 'v.', '主动提供', 'He offered to help me.', '他主动提出帮我。', '🤝', '给予', 3, 'offer to do：主动提出做某事', 'textbook'],
+  ['provide', '/prəˈvaɪd/', 'v.', '提供', 'The school provides free lunch.', '学校提供免费午餐。', '🍱', '给予', 3, 'provide sb. with sth.', 'textbook'],
+  ['supply', '/səˈplaɪ/', 'v.', '供应', 'The farm supplies milk to the city.', '农场向城市供应牛奶。', '🥛', '给予', 3, '侧重「持续、大量地供应」', 'textbook'],
+  // 建议
+  ['suggest', '/səˈdʒest/', 'v.', '建议', 'I suggest going there by bus.', '我建议坐公交去。', '💡', '建议', 3, 'suggest doing，不能接 to do', 'textbook'],
+  ['advise', '/ədˈvaɪz/', 'v.', '劝告；建议', 'The doctor advised me to rest.', '医生建议我休息。', '🩺', '建议', 3, 'advise sb. to do', 'textbook'],
+  ['encourage', '/ɪnˈkʌrɪdʒ/', 'v.', '鼓励', 'My teacher encouraged me to try.', '老师鼓励我试一试。', '🙌', '建议', 3, 'encourage sb. to do', 'textbook'],
+  ['persuade', '/pəˈsweɪd/', 'v.', '说服', 'I persuaded him to change his mind.', '我说服他改变了主意。', '🗣️', '建议', 3, '强调「说服并成功」', 'textbook'],
+  // 影响
+  ['affect', '/əˈfekt/', 'v.', '影响', 'The rain affected our plan.', '下雨影响了我们的计划。', '🌧️', '影响', 3, '动词，多指产生直接影响', 'textbook'],
+  ['influence', '/ˈɪnfluəns/', 'v./n.', '影响', 'His words influenced me deeply.', '他的话深深影响了我。', '🌊', '影响', 3, '多指长期、潜移默化的作用', 'textbook'],
+  ['impress', '/ɪmˈpres/', 'v.', '使印象深刻', 'Her speech impressed everyone.', '她的演讲打动了所有人。', '✨', '影响', 3, 'impress sb. with sth.', 'textbook'],
+  ['inspire', '/ɪnˈspaɪə/', 'v.', '激励；启发', 'The story inspired me to work harder.', '这个故事激励我更努力。', '🔥', '影响', 3, '激发灵感或斗志', 'textbook'],
+  // 改变
+  ['change', '/tʃeɪndʒ/', 'v.', '改变', 'Nothing can change his mind.', '什么也改变不了他的想法。', '🔄', '改变', 3, '通用词，指任何变化', 'textbook'],
+  ['improve', '/ɪmˈpruːv/', 'v.', '改善；提高', 'Reading improves your English.', '阅读能提高你的英语。', '📈', '改变', 3, '向「更好」的方向变化', 'textbook'],
+  ['develop', '/dɪˈveləp/', 'v.', '发展；培养', 'He developed a good habit.', '他养成了好习惯。', '🌱', '改变', 3, '从无到有、逐步成长', 'textbook'],
+  ['progress', '/ˈprəʊɡres/', 'v./n.', '进步', 'You have made great progress.', '你进步很大。', '🚀', '改变', 3, 'make progress 固定搭配', 'textbook'],
+  // 决定
+  ['decide', '/dɪˈsaɪd/', 'v.', '决定', 'We decided to leave early.', '我们决定早点出发。', '⚖️', '决定', 3, 'decide to do', 'textbook'],
+  ['determine', '/dɪˈtɜːmɪn/', 'v.', '决心；确定', 'She determined to win the game.', '她决心赢下比赛。', '🎯', '决定', 3, '比 decide 更坚定、正式', 'textbook'],
+  ['choose', '/tʃuːz/', 'v.', '选择', 'Choose the best answer.', '选出最佳答案。', '🅰️', '决定', 3, '从多个选项中挑出', 'textbook'],
+  ['select', '/sɪˈlekt/', 'v.', '精选', 'The teacher selected five students.', '老师挑选了五名学生。', '✅', '决定', 3, '强调「仔细筛选」', 'textbook'],
+  // 记忆
+  ['remember', '/rɪˈmembə/', 'v.', '记得', 'Remember to lock the door.', '记得锁门。', '🧠', '记忆', 4, 'remember to do：记得去做', 'textbook'],
+  ['forget', '/fəˈɡet/', 'v.', '忘记', 'I forgot his name.', '我忘了他的名字。', '🫥', '记忆', 4, 'forget doing：忘了做过某事', 'textbook'],
+  ['remind', '/rɪˈmaɪnd/', 'v.', '提醒；使想起', 'This photo reminds me of my childhood.', '这张照片让我想起童年。', '🔔', '记忆', 4, 'remind sb. of sth.', 'textbook'],
+  ['recall', '/rɪˈkɔːl/', 'v.', '回忆起', "I can't recall his address.", '我想不起他的地址。', '⏪', '记忆', 4, '较正式，刻意回想', 'textbook'],
+  // 学习
+  ['learn', '/lɜːn/', 'v.', '学会；得知', 'I learned to swim last summer.', '我去年夏天学会了游泳。', '📚', '学习', 1, '强调「学会」的结果', 'textbook'],
+  ['study', '/ˈstʌdɪ/', 'v.', '学习；研究', 'She studies hard for the exam.', '她为考试刻苦学习。', '✍️', '学习', 1, '强调「学习」的过程', 'textbook'],
+  ['review', '/rɪˈvjuː/', 'v.', '复习；回顾', 'Review your notes before bed.', '睡前复习笔记。', '📝', '学习', 1, 're-（再）+ view（看）', 'textbook'],
+  ['practise', '/ˈpræktɪs/', 'v.', '练习', 'You need to practise speaking.', '你需要练习口语。', '🎹', '学习', 1, '后接 doing，英式拼写', 'textbook'],
+  // 解释
+  ['explain', '/ɪkˈspleɪn/', 'v.', '解释', 'Can you explain this word?', '你能解释一下这个词吗？', '🗨️', '解释', 4, 'explain sth. to sb.', 'textbook'],
+  ['describe', '/dɪˈskraɪb/', 'v.', '描述', 'Describe the picture in English.', '用英语描述这张图。', '🖼️', '解释', 4, '侧重「描绘」外貌或情形', 'textbook'],
+  ['express', '/ɪkˈspres/', 'v.', '表达', 'He expressed his thanks.', '他表达了谢意。', '💌', '解释', 4, '把想法或感情说出来', 'textbook'],
+  ['introduce', '/ˌɪntrəˈdjuːs/', 'v.', '介绍；引进', 'Let me introduce my friend.', '让我介绍一下我的朋友。', '🤝', '解释', 4, 'introduce sb. to sb.', 'textbook'],
+  // 讨论
+  ['discuss', '/dɪˈskʌs/', 'v.', '讨论', 'We discussed the plan.', '我们讨论了计划。', '🗣️', '讨论', 4, '及物动词，不接 about', 'textbook'],
+  ['argue', '/ˈɑːɡjuː/', 'v.', '争论', 'They argued about the rules.', '他们为规则争论。', '⚡', '讨论', 4, '侧重「持不同意见争执」', 'textbook'],
+  ['debate', '/dɪˈbeɪt/', 'v.', '辩论', 'The class debated the topic.', '全班就这个话题辩论。', '🏛️', '讨论', 4, '正式、有组织的辩论', 'textbook'],
+  ['mention', '/ˈmenʃn/', 'v.', '提到', 'He mentioned your name.', '他提到了你的名字。', '📌', '讨论', 4, '顺带提起，不展开', 'textbook'],
+  // 发现
+  ['discover', '/dɪˈskʌvə/', 'v.', '发现（已存在）', 'Scientists discovered a new star.', '科学家发现了一颗新星。', '🔭', '发现', 4, '发现原本就存在的东西', 'textbook'],
+  ['invent', '/ɪnˈvent/', 'v.', '发明', 'Who invented the telephone?', '谁发明了电话？', '💡', '发现', 4, '创造出原本没有的东西', 'textbook'],
+  ['create', '/kriˈeɪt/', 'v.', '创造', 'The artist created a beautiful painting.', '画家创作了一幅美画。', '🎨', '发现', 4, '强调「创作、产生」', 'textbook'],
+  ['find', '/faɪnd/', 'v.', '找到', "I can't find my keys.", '我找不到钥匙了。', '🔎', '发现', 4, '强调「找到」的结果', 'textbook'],
+  // 保护
+  ['protect', '/prəˈtekt/', 'v.', '保护', 'We should protect wild animals.', '我们该保护野生动物。', '🛡️', '保护', 4, 'protect ... from ... 使免受', 'textbook'],
+  ['prevent', '/prɪˈvent/', 'v.', '阻止；预防', 'Nothing can prevent him from going.', '什么都拦不住他去。', '🚫', '保护', 4, 'prevent sb. from doing', 'textbook'],
+  ['guard', '/ɡɑːd/', 'v.', '守卫', 'Soldiers guard the gate.', '士兵守卫大门。', '🪖', '保护', 4, '站岗看守，防备攻击', 'textbook'],
+  ['defend', '/dɪˈfend/', 'v.', '辩护；防卫', 'He defended his opinion.', '他为自己的观点辩护。', '⚔️', '保护', 4, '用言语或行动抵御', 'textbook'],
+  // 接受
+  ['accept', '/əkˈsept/', 'v.', '接受（主动）', 'She accepted the invitation.', '她接受了邀请。', '🤲', '接受', 4, '主观上「愿意接受」', 'textbook'],
+  ['receive', '/rɪˈsiːv/', 'v.', '收到（客观）', 'I received a letter yesterday.', '我昨天收到一封信。', '📨', '接受', 4, '客观「收到」，不一定愿意', 'textbook'],
+  ['refuse', '/rɪˈfjuːz/', 'v.', '拒绝', 'He refused to answer.', '他拒绝回答。', '🙅', '接受', 4, 'refuse to do', 'textbook'],
+  ['reject', '/rɪˈdʒekt/', 'v.', '驳回；摒弃', 'The plan was rejected.', '这个方案被否决了。', '🗑️', '接受', 4, '比 refuse 更正式、坚决', 'textbook'],
+  // 期望
+  ['expect', '/ɪkˈspekt/', 'v.', '预料；期待', 'I expect him to come soon.', '我预计他很快会来。', '⏳', '期望', 5, '认为「很可能会发生」', 'textbook'],
+  ['hope', '/həʊp/', 'v.', '希望', 'I hope you feel better.', '希望你早点好起来。', '🌈', '期望', 5, '可接从句，不说 hope sb. to do', 'textbook'],
+  ['wish', '/wɪʃ/', 'v.', '祝愿；希望', 'I wish I were taller.', '我希望自己更高些。', '🕯️', '期望', 5, '接虚拟语气表难以实现的愿望', 'textbook'],
+  ['desire', '/dɪˈzaɪə/', 'v.', '渴望', 'She desires success.', '她渴望成功。', '🔥', '期望', 5, '比 want 更强烈、书面', 'textbook'],
+  // 需要
+  ['need', '/niːd/', 'v.', '需要', 'We need more water.', '我们需要更多水。', '🧴', '需要', 5, '通用词，need to do', 'textbook'],
+  ['require', '/rɪˈkwaɪə/', 'v.', '要求；需要', 'This job requires patience.', '这份工作需要耐心。', '📋', '需要', 5, '客观条件「必须具备」', 'textbook'],
+  ['demand', '/dɪˈmɑːnd/', 'v.', '强烈要求', 'The workers demanded higher pay.', '工人们要求加薪。', '📢', '需要', 5, '语气强硬，带「要求得到」', 'textbook'],
+  ['lack', '/læk/', 'v.', '缺乏', 'He lacks confidence.', '他缺乏自信。', '🕳️', '需要', 5, '作动词时直接接名词', 'textbook'],
+  // 明白
+  ['understand', '/ˌʌndəˈstænd/', 'v.', '理解', 'I understand your meaning.', '我明白你的意思。', '💡', '明白', 5, '全面「懂了」', 'textbook'],
+  ['realize', '/ˈrɪəlaɪz/', 'v.', '意识到；实现', 'I realized my mistake.', '我意识到了错误。', '💭', '明白', 5, '从「不知道」到「明白」', 'textbook'],
+  ['recognize', '/ˈrekəɡnaɪz/', 'v.', '认出；承认', "I didn't recognize him at first.", '起初我没认出他。', '🪪', '明白', 5, '凭记忆「认出」人或物', 'textbook'],
+  ['know', '/nəʊ/', 'v.', '知道', 'Do you know the answer?', '你知道答案吗？', 'ℹ️', '明白', 5, '表「掌握信息」的状态', 'textbook'],
+  // 相信
+  ['believe', '/bɪˈliːv/', 'v.', '相信（话）', 'I believe what he said.', '我相信他说的话。', '🙇', '相信', 5, 'believe sb. 相信某人的话', 'textbook'],
+  ['trust', '/trʌst/', 'v.', '信任（人）', 'You can trust him.', '你可以信任他。', '🤝', '相信', 5, '对人品、可靠性的信赖', 'textbook'],
+  ['doubt', '/daʊt/', 'v.', '怀疑', 'I doubt his story.', '我怀疑他的说法。', '❓', '相信', 5, '对真实性不确定', 'textbook'],
+  ['suspect', '/səˈspekt/', 'v.', '怀疑（有嫌疑）', 'The police suspected him.', '警方怀疑他。', '🕵️', '相信', 5, '认为「可能是……」，多指坏事', 'textbook'],
+  // 成功
+  ['succeed', '/səkˈsiːd/', 'v.', '成功', 'He succeeded in the end.', '他最终成功了。', '🏆', '成功', 5, 'succeed in doing', 'textbook'],
+  ['achieve', '/əˈtʃiːv/', 'v.', '实现；取得', 'She achieved her goal.', '她实现了目标。', '🎯', '成功', 5, '通过努力「达成」目标', 'textbook'],
+  ['manage', '/ˈmænɪdʒ/', 'v.', '设法做到', 'We managed to finish on time.', '我们设法按时完成了。', '🧩', '成功', 5, 'manage to do 强调克服困难做成', 'textbook'],
+  ['fail', '/feɪl/', 'v.', '失败', "Don't be afraid to fail.", '别怕失败。', '📉', '成功', 5, 'fail to do 未能做成', 'textbook'],
+  // 风险
+  ['risk', '/rɪsk/', 'n./v.', '风险；冒风险', 'There is a risk of rain.', '有下雨的风险。', '⚠️', '风险', 5, '可能发生坏结果', 'textbook'],
+  ['danger', '/ˈdeɪndʒə/', 'n.', '危险', 'The child was in danger.', '那孩子处于危险中。', '🚨', '风险', 5, 'in danger 处于危险中', 'textbook'],
+  ['chance', '/tʃɑːns/', 'n.', '机会；可能性', 'Give me another chance.', '再给我一次机会。', '🎲', '风险', 5, '侧重「偶然的机会」', 'textbook'],
+  ['challenge', '/ˈtʃælɪndʒ/', 'n./v.', '挑战', 'This is a real challenge.', '这是个真正的挑战。', '⛰️', '风险', 5, '需要付出努力才能完成', 'textbook'],
+
+  // ── 课外 60 词（中考阅读高频 / 拓展进阶）──
+  // 原因
+  ['cause', '/kɔːz/', 'n./v.', '原因；导致', 'What was the cause of the fire?', '火灾的起因是什么？', '🔥', '原因', 6, '直接「导致」结果的诱因', 'extra'],
+  ['reason', '/ˈriːzn/', 'n.', '理由', 'Give me a reason for being late.', '给我一个迟到的理由。', '🧾', '原因', 6, '解释行为的「道理」，the reason for', 'extra'],
+  ['result', '/rɪˈzʌlt/', 'n.', '结果', 'The result surprised us.', '结果让我们惊讶。', '📊', '原因', 6, '某事发生后的「结果」', 'extra'],
+  ['effect', '/ɪˈfekt/', 'n.', '影响；效果', 'The new rule had little effect.', '新规定几乎没效果。', '🌊', '原因', 6, '由原因带来的「效应」', 'extra'],
+  // 机会
+  ['opportunity', '/ˌɒpəˈtjuːnəti/', 'n.', '机会', "Don't miss this opportunity.", '别错过这个机会。', '🚪', '机会', 6, '比 chance 更正式，指有利时机', 'extra'],
+  ['choice', '/tʃɔɪs/', 'n.', '选择', 'It was a difficult choice.', '这是个艰难的选择。', '🍴', '机会', 6, '从多个可能中挑出的结果', 'extra'],
+  ['decision', '/dɪˈsɪʒn/', 'n.', '决定', 'He made a quick decision.', '他很快做了决定。', '⚖️', '机会', 6, 'make a decision 下决心', 'extra'],
+  ['advantage', '/ədˈvɑːntɪdʒ/', 'n.', '优势', 'Speaking English is an advantage.', '会说英语是优势。', '⬆️', '机会', 6, '比别人「有利」的条件', 'extra'],
+  // 时间
+  ['period', '/ˈpɪəriəd/', 'n.', '时期；阶段', 'This is a difficult period.', '这是一段艰难时期。', '🗓️', '时间', 6, '一段有起止的时间', 'extra'],
+  ['moment', '/ˈməʊmənt/', 'n.', '片刻', 'Wait a moment, please.', '请稍等片刻。', '⏱️', '时间', 6, '极短的时间点', 'extra'],
+  ['century', '/ˈsentʃəri/', 'n.', '世纪', 'The bridge was built in the 19th century.', '这座桥建于 19 世纪。', '🏛️', '时间', 6, '一百年为一个世纪', 'extra'],
+  ['future', '/ˈfjuːtʃə/', 'n.', '未来', 'Nobody knows the future.', '没人知道未来。', '🔮', '时间', 6, 'in the future 在将来', 'extra'],
+  // 数量
+  ['amount', '/əˈmaʊnt/', 'n.', '数量（不可数）', 'A large amount of water was wasted.', '大量水被浪费了。', '🌊', '数量', 6, 'a large amount of + 不可数名词', 'extra'],
+  ['number', '/ˈnʌmbə/', 'n.', '数量（可数）', 'The number of students is growing.', '学生人数在增长。', '🔢', '数量', 6, 'the number of + 可数复数', 'extra'],
+  ['total', '/ˈtəʊtl/', 'n./adj.', '总数；总的', 'The total came to 300 yuan.', '总共 300 元。', '🧮', '数量', 6, 'in total 总共', 'extra'],
+  ['average', '/ˈævərɪdʒ/', 'n./adj.', '平均', 'The average score was 85.', '平均分是 85。', '📐', '数量', 6, 'on average 平均而言', 'extra'],
+  // 质量
+  ['quality', '/ˈkwɒləti/', 'n.', '质量；品质', 'The quality of this cloth is good.', '这块布质量不错。', '⭐', '质量', 6, '表示好坏「程度」，不可数', 'extra'],
+  ['value', '/ˈvæljuː/', 'n.', '价值', 'The book has great value.', '这本书很有价值。', '💎', '质量', 6, '指用处或重要性', 'extra'],
+  ['price', '/praɪs/', 'n.', '价格', 'The price is too high.', '价格太高了。', '🏷️', '质量', 6, '买卖时标的「价钱」', 'extra'],
+  ['worth', '/wɜːθ/', 'adj.', '值得的', 'The film is worth seeing.', '这部电影值得一看。', '⚖️', '质量', 6, 'be worth doing 值得做', 'extra'],
+  // 环境
+  ['environment', '/ɪnˈvaɪərənmənt/', 'n.', '环境', 'We must protect the environment.', '我们必须保护环境。', '🌍', '环境', 6, '周围自然与生活条件的总和', 'extra'],
+  ['nature', '/ˈneɪtʃə/', 'n.', '大自然；本性', 'We should get close to nature.', '我们该亲近自然。', '🌲', '环境', 6, '未经人工改造的自然界', 'extra'],
+  ['climate', '/ˈklaɪmət/', 'n.', '气候', 'The climate here is mild.', '这里气候温和。', '🌤️', '环境', 6, '长期、大范围的天气特征', 'extra'],
+  ['pollution', '/pəˈluːʃn/', 'n.', '污染', 'Air pollution is getting worse.', '空气污染在加剧。', '🏭', '环境', 6, 'pollute 的名词形式', 'extra'],
+  // 社会
+  ['society', '/səˈsaɪəti/', 'n.', '社会', 'Everyone should help society.', '人人都该为社会出力。', '🏙️', '社会', 7, '人群组成的「社会」', 'extra'],
+  ['community', '/kəˈmjuːnəti/', 'n.', '社区；群体', 'Our community is very friendly.', '我们社区很友善。', '🏘️', '社会', 7, '更小范围的「社区/共同体」', 'extra'],
+  ['public', '/ˈpʌblɪk/', 'adj./n.', '公共的；公众', "Don't smoke in public places.", '别在公共场所吸烟。', '🏛️', '社会', 7, 'in public 公开地', 'extra'],
+  ['government', '/ˈɡʌvənmənt/', 'n.', '政府', 'The government built new roads.', '政府修了新路。', '🏛️', '社会', 7, 'govern（治理）+ -ment', 'extra'],
+  // 文化
+  ['culture', '/ˈkʌltʃə/', 'n.', '文化', "I'm interested in Chinese culture.", '我对中国文化感兴趣。', '🏮', '文化', 7, '一个群体共有的生活方式', 'extra'],
+  ['tradition', '/trəˈdɪʃn/', 'n.', '传统', "It's a family tradition.", '这是家族传统。', '🏮', '文化', 7, '代代相传的做法', 'extra'],
+  ['custom', '/ˈkʌstəm/', 'n.', '风俗', "It's a local custom.", '这是当地风俗。', '🎎', '文化', 7, '特定地区或群体的习惯', 'extra'],
+  ['festival', '/ˈfestɪvl/', 'n.', '节日', 'Spring Festival is my favourite.', '春节是我最喜欢的节日。', '🎉', '文化', 7, '庆祝性的日子', 'extra'],
+  // 交通
+  ['transport', '/ˈtrænspɔːt/', 'n./v.', '运输', 'Public transport is convenient.', '公共交通很方便。', '🚌', '交通', 7, '运送人或货物的系统', 'extra'],
+  ['traffic', '/ˈtræfɪk/', 'n.', '交通（车流）', 'There is heavy traffic today.', '今天交通拥堵。', '🚦', '交通', 7, '路上车辆行人的状况', 'extra'],
+  ['journey', '/ˈdʒɜːni/', 'n.', '旅程', 'The journey took three hours.', '旅程花了三小时。', '🛤️', '交通', 7, '从出发到抵达的全过程', 'extra'],
+  ['travel', '/ˈtrævl/', 'v./n.', '旅行', 'I love to travel around China.', '我喜欢环游中国。', '✈️', '交通', 7, '泛指「旅行」这个行为', 'extra'],
+  // 信息
+  ['information', '/ˌɪnfəˈmeɪʃn/', 'n.', '信息', 'I need more information.', '我需要更多信息。', '📑', '信息', 7, '不可数，泛指「资料」', 'extra'],
+  ['message', '/ˈmesɪdʒ/', 'n.', '消息；留言', 'Leave me a message.', '给我留个言。', '📩', '信息', 7, '一条具体的「口信/短信」', 'extra'],
+  ['news', '/njuːz/', 'n.', '新闻；消息', 'The news made us happy.', '这消息让我们高兴。', '📰', '信息', 7, '不可数，新近发生的事', 'extra'],
+  ['announcement', '/əˈnaʊnsmənt/', 'n.', '公告', 'The teacher made an announcement.', '老师发布了一则公告。', '📢', '信息', 7, 'announce 的名词形式', 'extra'],
+  // 问题
+  ['problem', '/ˈprɒbləm/', 'n.', '难题；问题', 'We solved the problem together.', '我们一起解决了难题。', '🧩', '问题', 7, '需要「解决」的困难', 'extra'],
+  ['question', '/ˈkwestʃən/', 'n.', '疑问；提问', 'May I ask a question?', '我能问个问题吗？', '❓', '问题', 7, '需要「回答」的疑问', 'extra'],
+  ['trouble', '/ˈtrʌbl/', 'n.', '麻烦', 'He is in trouble.', '他惹上麻烦了。', '🌪️', '问题', 7, 'in trouble 处于困境', 'extra'],
+  ['difficulty', '/ˈdɪfɪkəlti/', 'n.', '困难', 'She had difficulty breathing.', '她呼吸困难。', '🧗', '问题', 7, 'have difficulty (in) doing', 'extra'],
+  // 科学
+  ['science', '/ˈsaɪəns/', 'n.', '科学', 'Science changes our lives.', '科学改变生活。', '🔬', '科学', 7, '研究自然规律的知识体系', 'extra'],
+  ['technology', '/tekˈnɒlədʒi/', 'n.', '科技', 'Modern technology is amazing.', '现代科技令人惊叹。', '💻', '科学', 7, '把科学用于实际的技术', 'extra'],
+  ['research', '/rɪˈsɜːtʃ/', 'n./v.', '研究', 'The research took two years.', '这项研究历时两年。', '🧪', '科学', 7, '系统、深入地探求', 'extra'],
+  ['experiment', '/ɪkˈsperɪmənt/', 'n.', '实验', 'We did an experiment in class.', '我们在课上做了实验。', '⚗️', '科学', 7, '为验证假设而操作', 'extra'],
+  // 教育
+  ['education', '/ˌedʒuˈkeɪʃn/', 'n.', '教育', 'Education is important for everyone.', '教育对每个人都重要。', '🎓', '教育', 7, '培养人的整个过程', 'extra'],
+  ['knowledge', '/ˈnɒlɪdʒ/', 'n.', '知识', 'Knowledge is power.', '知识就是力量。', '📖', '教育', 7, '不可数，学到的东西总和', 'extra'],
+  ['skill', '/skɪl/', 'n.', '技能', 'Reading is a useful skill.', '阅读是一项有用的技能。', '🛠️', '教育', 7, '通过练习获得的能力', 'extra'],
+  ['ability', '/əˈbɪləti/', 'n.', '能力', 'He has the ability to lead.', '他有领导能力。', '💪', '教育', 7, '能做成某事的天赋或本领', 'extra'],
+  // 健康
+  ['health', '/helθ/', 'n.', '健康', 'Health is more important than money.', '健康比钱重要。', '❤️', '健康', 7, '身体良好的状态', 'extra'],
+  ['medicine', '/ˈmedsn/', 'n.', '药；医学', 'Take the medicine twice a day.', '这药一天吃两次。', '💊', '健康', 7, '治病的物质', 'extra'],
+  ['exercise', '/ˈeksəsaɪz/', 'n./v.', '锻炼；练习', 'Regular exercise keeps you fit.', '经常锻炼让你健康。', '🏃', '健康', 7, '不可数时指「运动」', 'extra'],
+  ['illness', '/ˈɪlnəs/', 'n.', '疾病', 'He was absent because of illness.', '他因病缺席。', '🤒', '健康', 7, '生病的状态', 'extra'],
+  // 品格
+  ['patience', '/ˈpeɪʃns/', 'n.', '耐心', 'Teaching needs patience.', '教学需要耐心。', '🧘', '品格', 7, 'patient 的名词形式', 'extra'],
+  ['courage', '/ˈkʌrɪdʒ/', 'n.', '勇气', 'It takes courage to speak up.', '开口需要勇气。', '🦁', '品格', 7, '面对困难不退缩', 'extra'],
+  ['confidence', '/ˈkɒnfɪdəns/', 'n.', '自信', 'She spoke with confidence.', '她说话很自信。', '😎', '品格', 7, '相信自己能做到', 'extra'],
+  ['honesty', '/ˈɒnəsti/', 'n.', '诚实', 'Honesty is the best policy.', '诚实为上策。', '🤝', '品格', 7, 'honest 的名词形式', 'extra']
 ]
+
+export const WORDS: Word[] = rows.map(
+  ([w, p, pos, m, ex, cn, e, c, u, tip, source]) => ({ w, p, pos, m, ex, cn, e, c, u, tip, source })
+)
+
+export const SOURCE_LABELS: Record<WordSource, string> = {
+  textbook: '课本内',
+  extra: '课外'
+}
